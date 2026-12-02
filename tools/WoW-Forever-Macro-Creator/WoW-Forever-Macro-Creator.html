@@ -291,6 +291,7 @@
   .tt .tt-row { display: flex; justify-content: space-between; gap: 18px; }
   .tt .tt-gold { color: #ffd100; margin-top: 2px; }
   .tt .tt-mute { color: #b8b8c8; }
+  .tt .tt-req { color: #ff6b6b; }
 
   /* spell search list */
   .suggest {
@@ -646,6 +647,22 @@
       ['1', 'Battle', 'in Battle Stance'], ['2', 'Defensive', 'in Defensive Stance'], ['3', 'Berserker', 'in Berserker Stance'],
     ] },
   ];
+  // Spells that only work in some stances or forms (WoW Forever game files), as stance numbers above.
+  const STANCE_NEEDS = {
+    warrior: {
+      'Charge': '1', 'Mocking Blow': '1', 'Overpower': '1', 'Retaliation': '1', 'Spearing Strike': '1', 'Sweeping Strikes': '1',
+      'Disarm': '2', 'Revenge': '2', 'Shield Block': '2', 'Shield Wall': '2', 'Taunt': '2',
+      'Berserker Rage': '3', 'Intercept': '3', 'Pummel': '3', 'Recklessness': '3', 'Whirlwind': '3',
+      'Execute': '1/3', 'Hamstring': '1/3', 'Rend': '1/2', 'Shield Bash': '1/2', 'Thunder Clap': '1/2',
+    },
+    rogue: { 'Ambush': '1', 'Cheap Shot': '1', 'Garrote': '1', 'Pick Pocket': '1', 'Sap': '1' },
+    druid: {
+      'Bash': '1', 'Challenging Roar': '1', 'Demoralizing Roar': '1', 'Enrage': '1', 'Frenzied Regeneration': '1',
+      'Growl': '1', 'Lacerate': '1', 'Maul': '1', 'Primal Bite': '1', 'Swipe': '1',
+      'Claw': '3', 'Cower': '3', 'Dash': '3', 'Ferocious Bite': '3', 'Pounce': '3', 'Prowl': '3', 'Rake': '3',
+      'Ravage': '3', 'Rip': '3', 'Shred': '3', 'Track Humanoids': '3', 'Feral Charge': '1/3',
+    },
+  };
 
   const classIcon = v => v ? 'classicon_' + v : 'inv_misc_questionmark';
 
@@ -770,6 +787,17 @@
   const stancesFor = cls => CLASSES.find(c => c.v === cls)?.stances || [];
   // the ticked stances that belong to the current class, in stance-bar order
   const stancesOf = r => stancesFor(state.cls).filter(([code]) => r.stances.includes(code)).sort((a, b) => a[0] - b[0]);
+  // a stance's own name, as its spell is called (Battle Stance, Cat Form, Stealth)
+  const formName = s => s[2].startsWith('in ') ? s[2].slice(3) : s[1];
+  // the stance numbers a known spell only works in ([] = any)
+  const needsOf = x => x ? (STANCE_NEEDS[x.cls]?.[x.name] || '').split('/').filter(Boolean) : [];
+  // the same for a spell typed in a row, when it belongs to the class picked
+  const rowNeeds = name => { const x = findSpell(name); return x && x.cls === state.cls ? needsOf(x) : []; };
+  // the stance a spell puts you in, for the current class (Dire Bear Form shares Bear Form's place)
+  const stanceSpell = name => {
+    const key = name.trim().toLowerCase().replace(/^dire bear form$/, 'bear form');
+    return key ? stancesFor(state.cls).find(s => formName(s).toLowerCase() === key)?.[0] : undefined;
+  };
   let openStance = null; // row id whose stance list is open, kept open across re-renders
 
   const MODS = [
@@ -928,13 +956,35 @@
 
   // The same spell right after itself stacks its conditions: "[a][b] Spell" means a or b,
   // and is shorter than "[a] Spell; [b] Spell".
+  // Groups that differ only in their stances become one: "[stance:1] X; [stance:3] X" -> "[stance:1/3] X".
   function addClause(line, conds, body) {
     const last = line.clauses.at(-1);
-    if (conds.length && last && last.body === body && last.groups.length) last.groups.push(conds.join(','));
-    else line.clauses.push({ groups: conds.length ? [conds.join(',')] : [], body });
+    if (!conds.length || !last || last.body !== body || !last.groups.length)
+      return line.clauses.push({ groups: conds.length ? [conds.join(',')] : [], body });
+    const k = conds.findIndex(c => c.startsWith('stance:'));
+    const i = k < 0 ? -1 : last.groups.findIndex(g => {
+      const a = g.split(',');
+      return a.length === conds.length && a[k].startsWith('stance:') && a.every((c, j) => j === k || c === conds[j]);
+    });
+    if (i < 0) return last.groups.push(conds.join(','));
+    const a = last.groups[i].split(',');
+    a[k] = 'stance:' + [...new Set([...a[k].slice(7).split('/'), ...conds[k].slice(7).split('/')])].sort().join('/');
+    last.groups[i] = a.join(',');
   }
   const hasClause = (line, conds, body) => line.clauses.some(c => c.body === body &&
     (conds.length ? c.groups.includes(conds.join(',')) : !c.groups.length));
+
+  // A row that only changes stance (or form) to reach a later spell: that spell's name, so the icon
+  // shows it instead of the stance. "[stance:1] Berserker Stance" then "[stance:3] Pummel" -> Pummel.
+  function danceTarget(r) {
+    const to = !isSeq(r) && stanceSpell(r.spell);
+    if (!to) return null;
+    const others = x => rowConditions(x).filter(c => !c.startsWith('stance:')).join(',');
+    const later = state.rows.slice(state.rows.indexOf(r) + 1).find(o => hasSpell(o) && !stanceSpell(isSeq(o) ? '' : o.spell)
+      && others(o) === others(r) && (o.stances.length ? stancesOf(o).some(s => s[0] === to)
+        : rowNeeds(rowSpells(o)[0]).includes(to)));
+    return later ? spellText(isSeq(later) ? seqItems(later)[0] : later) : null;
+  }
 
   // Returns lines plus per-row info (which line it's on, whether it can ever fire).
   function build() {
@@ -969,7 +1019,7 @@
       const body = isSeq(r) ? resetText(r) + seqItems(r).map(spellText).join(',' + sp) : spellText(r);
       addClause(current, conds, body);
       // on the first line a sequence stands in as its first spell (#showtooltip can't take a sequence)
-      const tipBody = isSeq(r) ? spellText(seqItems(r)[0]) : body;
+      const tipBody = isSeq(r) ? spellText(seqItems(r)[0]) : tooltip && danceTarget(r) || body;
       if (tooltip && !caughtAll && !tooltipDone && !hasClause(tooltip, conds, tipBody)) addClause(tooltip, conds, tipBody);
       if (!conds.length) { caughtAll = true; tooltipDone = true; }
     }
@@ -1069,11 +1119,13 @@
     const info = x && tipInfo(x, rank);
     const tt = $('tt');
     if (!info) return hideTip();
+    const need = needsOf(x);
     const row = (a, b) => (a || b) ? el('div', { class: 'tt-row' }, el('span', {}, a || ''), el('span', {}, b || '')) : null;
     tt.replaceChildren(...[ // lines a spell doesn't have are left out
       el('div', { class: 'tt-row' }, el('span', { class: 'tt-name' }, info.name), el('span', { class: 'tt-mute' }, info.rank)),
       row(info.cost, info.range),
       row(info.cast, info.cd),
+      need.length ? el('div', { class: 'tt-req' }, 'Requires ' + stancesFor(x.cls).filter(s => need.includes(s[0])).map(formName).join(', ')) : null,
       info.desc ? el('div', { class: 'tt-gold' }, info.desc) : null,
       info.level > 1 ? el('div', { class: 'tt-mute' }, `Learned at level ${info.level}`) : null,
     ].filter(Boolean));
@@ -1406,7 +1458,21 @@
     if (size > LIMIT) notes.push(['err', `Over the limit by ${size - LIMIT} characters. The game will cut off everything struck through.`]);
     if (state.tooltip === 'spell' && !state.tooltipSpell.trim()) notes.push(['warn', 'Pick the spell to show on the first line, or switch it to automatic.']);
     const used = state.rows.filter(hasSpell);
-    if (state.tooltip === 'match' && used.length && used.every(r => r.cmd === used[0].cmd) && !used.some(isSeq)) // sequences get their own tip
+    // stance dancing: "[stance:1] Berserker Stance" to reach "[stance:3] Pummel"
+    const dance = used.map(danceTarget).find(Boolean);
+    if (dance && state.tooltip === 'auto')
+      notes.push(['tip', `Plain #showtooltip shows the stance you switch to. Pick "#showtooltip with each spell's conditions" to show ${dance} instead.`]);
+    // a spell that only works in some stances stops the macro in the others
+    const lastUsed = used.at(-1);
+    for (const r of used) {
+      const need = isSeq(r) || r === lastUsed ? [] : rowNeeds(r.spell);
+      const ticked = stancesOf(r).map(s => s[0]);
+      if (need.length && (!ticked.length || ticked.some(s => !need.includes(s)))) {
+        const names = stancesFor(state.cls).filter(s => need.includes(s[0])).map(formName);
+        notes.push(['warn', `${findSpell(r.spell).name} only works in ${listJoin(names, 'or')}. Set its stance to match, or in other stances the macro stops there instead of moving on.`]);
+      }
+    }
+    if (state.tooltip === 'match' && !dance && used.length && used.every(r => r.cmd === used[0].cmd) && !used.some(isSeq)) // sequences get their own tip
       notes.push(['tip', 'With only one command line, plain #showtooltip already follows its conditions and is shorter. This option helps when you mix /cast and /use.']);
     const dead = state.rows.filter(r => rowInfo.get(r.id)?.dead).length;
     if (dead) notes.push(['warn', `${dead} spell${dead > 1 ? 's are' : ' is'} never reached. Move spells with no conditions to the bottom.`]);
@@ -1760,11 +1826,18 @@
     renderSuggest();
   }
 
+  const autoTicked = new WeakMap(); // row -> the stance list picking a spell ticked for it
   function pickSuggest(x) {
     const r = sug.rowId === 'tip' ? tipRow
       : state.rows.find(row => row.id === sug.rowId && !isSeq(row)) || state.rows.flatMap(row => isSeq(row) ? row.seq : []).find(x => x.id === sug.rowId);
     if (!r) return closeSuggest();
     if (r.spell.trim().toLowerCase() !== x.name.toLowerCase()) r.rank = '';
+    // a spell that only works in some stances gets them ticked, so other stances move on to the next spell
+    // (replacing ones ticked this way for an earlier spell, but never the player's own choice)
+    if (r.stances && x.cls === state.cls && (!r.stances.length || r.stances === autoTicked.get(r))) {
+      r.stances = needsOf(x);
+      autoTicked.set(r, r.stances);
+    }
     r.spell = x.name;
     refresh();
     const input = document.querySelector(`input[data-row-id="${r.id}"]`);
