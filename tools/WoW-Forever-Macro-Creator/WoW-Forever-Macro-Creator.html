@@ -974,8 +974,8 @@
   const hasClause = (line, conds, body) => line.clauses.some(c => c.body === body &&
     (conds.length ? c.groups.includes(conds.join(',')) : !c.groups.length));
 
-  // A row that only changes stance (or form) to reach a later spell: that spell's name, so the icon
-  // shows it instead of the stance. "[stance:1] Berserker Stance" then "[stance:3] Pummel" -> Pummel.
+  // A row that only changes stance (or form) to reach a later spell: that spell (row or sequence item),
+  // so the icon shows it instead of the stance. "[stance:1] Berserker Stance" then "[stance:3] Pummel" -> Pummel.
   function danceTarget(r) {
     const to = !isSeq(r) && stanceSpell(r.spell);
     if (!to) return null;
@@ -983,7 +983,7 @@
     const later = state.rows.slice(state.rows.indexOf(r) + 1).find(o => hasSpell(o) && !stanceSpell(isSeq(o) ? '' : o.spell)
       && others(o) === others(r) && (o.stances.length ? stancesOf(o).some(s => s[0] === to)
         : rowNeeds(rowSpells(o)[0]).includes(to)));
-    return later ? spellText(isSeq(later) ? seqItems(later)[0] : later) : null;
+    return later ? (isSeq(later) ? seqItems(later)[0] : later) : null;
   }
 
   // Returns lines plus per-row info (which line it's on, whether it can ever fire).
@@ -1019,7 +1019,8 @@
       const body = isSeq(r) ? resetText(r) + seqItems(r).map(spellText).join(',' + sp) : spellText(r);
       addClause(current, conds, body);
       // on the first line a sequence stands in as its first spell (#showtooltip can't take a sequence)
-      const tipBody = isSeq(r) ? spellText(seqItems(r)[0]) : tooltip && danceTarget(r) || body;
+      const dance = tooltip && danceTarget(r);
+      const tipBody = isSeq(r) ? spellText(seqItems(r)[0]) : dance ? spellText(dance) : body;
       if (tooltip && !caughtAll && !tooltipDone && !hasClause(tooltip, conds, tipBody)) addClause(tooltip, conds, tipBody);
       if (!conds.length) { caughtAll = true; tooltipDone = true; }
     }
@@ -1459,7 +1460,7 @@
     if (state.tooltip === 'spell' && !state.tooltipSpell.trim()) notes.push(['warn', 'Pick the spell to show on the first line, or switch it to automatic.']);
     const used = state.rows.filter(hasSpell);
     // stance dancing: "[stance:1] Berserker Stance" to reach "[stance:3] Pummel"
-    const dance = used.map(danceTarget).find(Boolean);
+    const dance = used.map(danceTarget).find(Boolean)?.spell.trim();
     if (dance && state.tooltip === 'auto')
       notes.push(['tip', `Plain #showtooltip shows the stance you switch to. Pick "#showtooltip with each spell's conditions" to show ${dance} instead.`]);
     // a spell that only works in some stances stops the macro in the others
@@ -1681,7 +1682,8 @@
   const CLASS_COLORS = { druid: '#ff7c0a', hunter: '#aad372', mage: '#3fc7eb', paladin: '#f48cba', priest: '#ffffff',
     rogue: '#fff468', shaman: '#0070dd', warlock: '#8788ee', warrior: '#c69b6d' };
   const savedClass = s => isClass(s.state?.cls) ? s.state.cls : '';
-  // The icon a saved macro shows in game: the spell picked for #showtooltip, else its first spell we know.
+  // The icon a saved macro shows in game: the spell picked for #showtooltip, else its first spell we know
+  // (with the first line following each spell's conditions, a stance switch shows the spell it's for).
   function savedIcon(s) {
     const cls = savedClass(s);
     const lookup = name => {
@@ -1693,7 +1695,9 @@
       const picked = lookup(s.state.tooltipSpell);
       if (picked) return picked;
     }
-    for (const r of s.state?.rows || []) {
+    const st = s.state?.tooltip === 'match' && normalize(s.state);
+    for (const r0 of st ? st.rows : s.state?.rows || []) {
+      const r = st && withState(st, () => danceTarget(r0)) || r0;
       if (r.cmd === '/use' && !ITEMS.some(([name]) => name.toLowerCase() === (r.spell || '').trim().toLowerCase())) continue;
       for (const x of r.cmd === '/castsequence' && Array.isArray(r.seq) ? r.seq : [r]) {
         const icon = lookup(x?.spell);
