@@ -270,8 +270,14 @@ const starters = s => SE[s].tr.filter(t => bySeason[s].some(c => c.t === t[0]) &
 const tally = ks => { const m = {}; for (const k of ks) m[k] = (m[k] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 const spell = t => t.map(([k, n]) => `${C[k].n} ${n}`).join(', ');
 const finalTally = s => { const t = tally(DATA.jury.filter(j => j[0] === s).map(j => j[2])); return [...t, ...bySeason[s].filter(c => (c.fin || c.w) && !t.some(x => x[0] === c.k)).map(c => [c.k, 0])]; };
-const counts = (n, top) => [n, ...sample(Array.from({ length: top + 1 }, (_, i) => i).filter(i => i !== n && Math.abs(i - n) < 5), 3)].map(x => ({ t: String(x) }));
+// the right number plus its closest neighbours: up to four in a row between low and top, the right one anywhere among them
+const counts = (n, low, top) => { const a = Math.max(low, n - 3), from = a + rnd(Math.max(a, Math.min(n, top - 3)) - a + 1); return [n, ...[0, 1, 2, 3].map(i => from + i).filter(x => x !== n && x <= top)].map(x => ({ t: String(x) })); };
 const inkOn = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return r * .3 + g * .59 + b * .11 > 140 ? '#1d0d04' : '#fff'; };
+
+// leaving without being voted out; the records only say "Eliminated" for the ones listed by name
+const EXITS = ['Medically evacuated', 'Quit the game', 'Lost at making fire', 'Lost a coin flip', 'Drew the wrong rock', 'Never picked for a tribe'];
+const ODD = { '4_US0061': 4, '10_US0131': 5, '10_US0132': 5, '50_US0745': 2, '51_US0756': 2 };
+const oddExit = c => EXITS[ODD[c.k] ?? [/^Medically/, /^Quit/, /fire/, /coin/].findIndex(x => x.test(c.r))];
 
 /* ============================== settings ============================== */
 const saved = store.get('setup', {});
@@ -340,7 +346,7 @@ function buildPool() {
     const vs = [...new Set(ALL.map(x => SE[x].v))].filter(v => v !== S.v && v.split('-').length === S.v.split('-').length);
     if (vs.length > 2) add('Final Vote', s, 3, () => ({ q: `What was the final jury vote in ${n}?`, img: logo(s), opts: [S.v, ...sample(vs, 3)].map(t => ({ t })), note: spell(ft) }));
     ft.forEach(([k, v]) => {
-      add('Final Vote', 'N' + k, 2, () => ({ q: `How many jury votes did ${C[k].f} get in ${n}?`, face: face(k), opts: counts(v, jurors.length), note: spell(ft) }));
+      add('Final Vote', 'N' + k, 2, () => ({ q: `How many jury votes did ${C[k].f} get in ${n}?`, face: face(k), opts: counts(v, 0, jurors.length), note: spell(ft) }));
       if (ft.length > 2 && ft.filter(x => x[1] === v).length === 1) add('Final Vote', 'W' + k, 2, () => ({ q: `Which finalist got exactly ${v} jury vote${v === 1 ? '' : 's'}?`, sub: sFull(s), opts: [k, ...ft.map(x => x[0]).filter(x => x !== k)].map(x => person(C[x])), note: spell(ft) }));
       const yes = jurors.filter(j => j[2] === k), no = jurors.filter(j => j[2] !== k);
       if (yes.length && no.length > 2) yes.forEach(j => add('Jury Duty', 'V' + j[1], 3, () => ({ q: yes.length === 1 ? `Who was the only juror to vote for ${C[k].f}?` : `${C[k].f} got ${v} jury votes. Which of these jurors was one of them?`, sub: sFull(s), opts: [j, ...sample(no, 3)].map(x => person(C[x[1]])), note: `Voted for ${C[k].n}: ${yes.map(x => C[x[1]].n).join(', ')}` })));
@@ -363,7 +369,7 @@ function buildPool() {
     const at = votes.map(v => C[v[0]]), n = sName(s), where = `the ${tribe} Tribal Council on day ${day}`, tl = tally(votes.map(v => v[1])), note = `The votes: ${spell(tl)}`, vote = tl.map(x => x[1]).join('-');
     const near = [...new Set(DATA.councils.filter(c => Math.abs(c[5].length - votes.length) < 2).map(c => tally(c[5].map(v => v[1])).map(x => x[1]).join('-')))].filter(v => v !== vote);
     if (near.length > 2) add('Read The Votes', 'T' + out, 3, () => ({ q: `What was the vote when ${C[out].f} went home on day ${day}?`, sub: sFull(s), face: face(out), opts: [vote, ...sample(near, 3)].map(t => ({ t })), note }));
-    add('Read The Votes', 'N' + out, 3, () => ({ q: `How many votes did ${C[out].f} get when they were voted out on day ${day}?`, sub: `${sFull(s)}, ${votes.length} votes cast`, face: face(out), opts: counts(tl[0][1], votes.length), note }));
+    add('Read The Votes', 'N' + out, 3, () => ({ q: `How many votes did ${C[out].f} get when they were voted out on day ${day}?`, sub: `${sFull(s)}, ${votes.length} votes cast`, face: face(out), opts: counts(tl[0][1], 2, votes.length), note }));
     if (tl.length > 1 && at.length > 4 && tl.filter(x => x[1] === tl[1][1]).length === 1) { const k = tl[1][0], v = tl[1][1], safe = at.filter(c => c.k !== k && c.k !== out && !tl.some(x => x[0] === c.k)); if (safe.length > 1) add('Read The Votes', 'R' + out, 3, () => ({ q: `Who else got ${v} vote${v === 1 ? '' : 's'} the night ${C[out].f} went home?`, sub: `${sFull(s)}, day ${day}`, opts: [C[k], ...sample(safe, 3)].map(person), note })); }
     // the boot is always an option, and is the right answer only as often as someone voted elsewhere
     const stray = votes.filter(v => v[1] !== out), along = votes.filter(v => v[1] === out);
@@ -373,12 +379,20 @@ function buildPool() {
     if (against.length > 2) along.forEach(([a]) => add('Read The Votes', 'F' + a + out, 3, () => ({ q: `Which of these players voted to send ${C[out].f} home?`, sub: `${sFull(s)}, day ${day}`, opts: [a, ...sample(against, 3).map(v => v[0])].map(k => person(C[k])), note })));
     if (at.length > 4 && bySeason[s].filter(c => c.d === day).length === 1) add('Read The Votes', 'O' + s + '.' + day + tribe, 2, () => ({ q: `Who was voted out at ${where}?`, sub: sFull(s), opts: [C[out], ...sample(at.filter(c => c.k !== out), 3)].map(person), note }));
   });
+  // curveballs: not everyone goes home on votes. Each odd exit is paired with a regular boot, so "Voted out" is right half the time
+  const paired = new Set();
+  CAST.filter(c => on.has(c.s) && oddExit(c)).forEach(c => {
+    const booted = bySeason[c.s].filter(x => /voted out/.test(x.r)).sort((a, b) => Math.abs(a.o - c.o) - Math.abs(b.o - c.o)), end = oddExit(c);
+    const how = (x, a) => add('Read The Votes', 'H' + x.k, 2, () => ({ q: `How did ${x.f} leave the game on day ${x.d}?`, sub: sFull(x.s), face: face(x.k), opts: [a, ...(x === c ? ['Voted out'] : [end]), ...sample(EXITS.filter(e => e !== end), 2)].map(t => ({ t })) }));
+    if (!DATA.trivia.some(t => t[5] && t[5].includes(c.k) && /^How (did|was) .*(leave|eliminated|lose to)/.test(t[2]))) { how(c, end); const b = booted.find(x => !paired.has(x.k)); if (b) { paired.add(b.k); how(b, 'Voted out'); } }
+    add('Read The Votes', 'X' + c.k, 2, () => ({ q: 'Three of these four were voted out. Who left the game another way?', sub: sFull(c.s), opts: [c, ...sample(booted.slice(0, 8), 3)].map(person), note: `${c.f}, day ${c.d}: ${end.toLowerCase()}` }));
+  });
   inS(DATA.jury).forEach(([s, j, f]) => { const fs = bySeason[s].filter(c => c.fin || c.w); add('Jury Duty', j, 2, () => ({ q: `Who did ${C[j].f} vote for to win?`, sub: sFull(s), face: face(j), opts: [C[f], ...fs.filter(c => c.k !== f)].map(person) })); });
   inS(DATA.imm).forEach(([s, n, k]) => add('Immunity Run', s + '.' + n, n < 5 ? 2 : 3, () => ({ q: `Who won individual immunity with ${n} players left?`, sub: sFull(s), opts: [C[k], ...sample(bySeason[s].filter(c => c.k !== k && c.o > bySeason[s].length - n), 3)].map(person) })));
   DATA.idol.map(k => C[k]).filter(c => on.has(c.s)).forEach(c => { if (others(c, 3, x => !idols.has(x.k)).length > 2) add('Idol Hands', c.k, fame(c) === 1 ? 1 : 2, () => ({ q: 'Which of these castaways found a hidden immunity idol?', sub: sFull(c.s), opts: [c, ...others(c, 3, x => !idols.has(x.k))].map(person) })); });
   // who: castaways each answer names; about: castaways the question names
-  const faces = ks => ks && ks.map(face);
-  inS(DATA.trivia).forEach(([s, lv, q, o, who, about]) => add('Island Trivia', s + q.slice(0, 40), lv, () => ({ q, sub: sFull(s), face: faces(about), opts: o.map((t, i) => ({ t, img: who && faces(who[i]) })) })));
+  const faces = ks => ks ? ks.map(face) : null;
+  inS(DATA.trivia).forEach(([s, lv, q, o, who, about]) => add('Island Trivia', s + q.slice(0, 40), lv, () => ({ q, sub: sFull(s), face: faces(about), opts: o.map((t, i) => ({ t, img: who ? faces(who[i]) : null })) })));
   inS(DATA.tf).forEach(([s, lv, q, yes, note, about]) => add('Fact Or Fib', s + q.slice(0, 40), lv, () => ({ q, sub: `${sFull(s)}. True or false?`, note, face: faces(about), opts: yes ? [{ t: 'True' }, { t: 'False' }] : [{ t: 'False' }, { t: 'True' }] })));
 }
 const WEIGHT = { 'Island Trivia': 6, 'Who Said It': 6, 'Name That Season': 4, 'Read The Votes': 3, 'Fact Or Fib': 2.5, 'Final Vote': 2.5, 'Jury Duty': 2, 'Name That Castaway': 2, 'Pick The Face': 1.5, 'Challenge Recall': 1.5 };
