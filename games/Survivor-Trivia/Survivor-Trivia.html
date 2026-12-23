@@ -111,7 +111,7 @@
 
   /* questions */
   .shot { display: block; margin: .625rem auto 1rem; max-width: 100%; max-height: 42vh; border-radius: .5rem; border: .5rem solid #efe3c6; box-shadow: 0 .5rem 1.625rem rgba(0,0,0,.6); transform: rotate(-.7deg); }
-  .shot.face { width: 11.875rem; } .shots { display: flex; justify-content: center; gap: 1rem; } .shots .shot { margin-inline: 0; min-width: 0; } .shots .shot:nth-child(even) { transform: rotate(.8deg); }
+  .shot.face { width: 11.875rem; aspect-ratio: 1; object-fit: cover; object-position: top; } .shots { display: flex; justify-content: center; gap: 1rem; } .shots figure { margin: 0 0 .75rem; min-width: 0; text-align: center; font-weight: 700; } .shots .shot { margin-bottom: .375rem; } .shots figure:nth-child(even) .shot { transform: rotate(.8deg); } .shots.small .shot { width: 8rem; }
   .paper { position: relative; background: radial-gradient(ellipse at 30% 20%, #f6e8c3, var(--paper) 60%, #cfae74); color: var(--paper-ink); border-radius: .3125rem .5625rem .25rem .6875rem; padding: 1.125rem 1.5rem; margin: 0 auto 1.125rem; max-width: 42.5rem; font-size: 1.22rem; line-height: 1.4; box-shadow: 0 .5rem 1.375rem rgba(0,0,0,.5); }
   .paper.said { font-style: italic; }
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; }
@@ -174,7 +174,7 @@
   .side { padding-top: 3rem; } .side .verdict { display: block; text-align: center; } .side .foot:empty { display: none; }
   .find { margin-top: 1rem; } .find .for { position: relative; text-align: center; margin-bottom: .625rem; } .for b, .for span { display: block; } .for span { color: var(--mute); }
   .shut { display: none; position: absolute; right: 0; top: 0; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel2); font-size: 1.5rem; line-height: 1; padding: 0; }
-  .find ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3125rem; max-height: min(17.5rem, 42vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .find li button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--panel2); border-radius: .5rem; padding: .5rem .75rem; font-weight: 700; }
+  .find ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3125rem; max-height: min(17.5rem, 42vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .find li button { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--panel2); border-radius: .5rem; padding: .25rem .75rem .25rem .25rem; font-weight: 700; } .find li img { width: 3rem; height: 3rem; object-fit: cover; object-position: top; border-radius: .375rem; flex: none; }
   @media (hover: hover) { .find li button:hover { border-color: var(--gold); } }
   @media (max-width: 760px), (max-height: 500px) {
     .board { grid-template-columns: 1fr; gap: .5rem; } .board .grid { width: 100%; } .side { padding-top: .5rem; } .shut { display: block; }
@@ -197,7 +197,7 @@
     #bar { flex-wrap: wrap; gap: .5rem; margin-bottom: .625rem; } #bar .tools { order: -1; width: 100%; justify-content: flex-end; } .rnd { display: block; margin-right: auto; }
     .tools button { width: 2.75rem; height: 2.5rem; } #menuTools { right: .625rem; top: .625rem; }
     .plate { padding: .375rem .625rem; border-left-width: .375rem; } .plate .pts { font-size: 1.4rem; } .plate .bag { min-height: 0; } .plate .bag svg { width: 1.125rem; height: 1.125rem; }
-    .panel { padding: 1rem .875rem; } .shot { max-height: 32vh; border-width: .3125rem; } .shot.face { width: 8.5rem; }
+    .panel { padding: 1rem .875rem; } .shot { max-height: 32vh; border-width: .3125rem; } .shot.face { width: 8.5rem; } .shots.small .shot { width: 5.75rem; }
     .paper { padding: .75rem .875rem; font-size: 1.08rem; } .opt { min-height: 3.25rem; padding: .5rem .625rem; } .opt img { width: 3rem; height: 3rem; }
     .foot { min-height: 0; } .foot .btn, .seg button { min-height: 2.75rem; } .crew { grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); gap: .5rem; } .crew.tight .cw { width: 5.4rem; }
     .vote { min-width: 5.2rem; font-size: 1.1rem; padding: .875rem .625rem; } .urn { min-height: 3.5rem; } .sortface { width: 10rem; } .tribes { gap: .5rem; } .tribes button { font-size: 1.15rem; padding: .25rem; }
@@ -313,28 +313,28 @@ function buildPool() {
   const key = opt.seasons.join(); if (key === poolKey) return; poolKey = key; pool = [];
   const on = new Set(opt.seasons), add = (type, id, lv, make) => pool.push({ type, id: type + id, lv, make });
   const people = CAST.filter(c => on.has(c.s)), inS = a => a.filter(x => on.has(x[0]));
-  // answer is always the first option; the screen shuffles them
+  // answer is always the first option; the screen shuffles them. who: castaways the question names, shown with their photos
   inS(DATA.quotes).forEach(([s, ep, ty, k, vs, text]) => {
     const c = C[k], free = unnamed(text), out = c.e < ep, jury = ty === 'f' && out, finale = ep === Math.max(...bySeason[s].map(x => x.e));
     // the wrong answers are in the same spot as the speaker: still playing, already out, or on the jury
     const still = x => (jury ? x.j : x.e < ep === out) && x.k !== vs && free(x), d = others(c, 3, still); if (d.length < 3) return;
     const q = ty === 'v' ? (vs ? `Who said this while voting for ${C[vs].f}?` : 'Who said this in the voting booth?') : jury ? 'Who said this while casting a jury vote?' : ty === 'f' ? (finale ? 'Who said this during the finale?' : 'Whose final words were these?') : 'Which castaway said this?';
-    add('Who Said It', s + '.' + ep + text.slice(0, 22), ty === 'c' && c.o < 5 ? 3 : 2, () => ({ q, sub: sFull(s), quote: text, opts: [c, ...others(c, 3, still)].map(person), note: `${c.f}, ${sName(s)}` }));
+    add('Who Said It', s + '.' + ep + text.slice(0, 22), ty === 'c' && c.o < 5 ? 3 : 2, () => ({ q, sub: sFull(s), who: vs && ty === 'v' ? [vs] : null, quote: text, opts: [c, ...others(c, 3, still)].map(person), note: `${c.f}, ${sName(s)}` }));
   });
   inS(DATA.titles).forEach(([s, t, k]) => add('Who Said It', 'T' + t, 2, () => ({ q: 'Whose line became this episode\'s title?', sub: sFull(s), quote: t, opts: [C[k], ...others(C[k], 3, unnamed(t))].map(person), note: `${C[k].f} gave the episode its name` })));
   people.forEach(c => {
     const s = c.s, crew = bySeason[s], lv = fame(c);
     add('Name That Castaway', c.k, lv, () => ({ q: 'Who is this castaway?', sub: sFull(s), face: face(c.k), opts: [c, ...others(c, 3)].map(x => ({ t: x.f })) }));
     add('Pick The Face', c.k, lv, () => ({ q: `Which one is ${c.f}?`, sub: sFull(s), faces: true, opts: [c, ...others(c, 3)].map(x => ({ img: face(x.k), after: x.f })) }));
-    if (opt.seasons.length > 1) add('Where Did They Play', c.k, Math.max(1, lv - 1), () => ({ q: `In which of these seasons did ${c.f} play?`, face: face(c.k), opts: seasonOpts(s, playedBy[c.pid]) }));
+    if (opt.seasons.length > 1) add('Where Did They Play', c.k, Math.max(1, lv - 1), () => ({ q: `In which of these seasons did ${c.f} play?`, who: [c.k], opts: seasonOpts(s, playedBy[c.pid]) }));
     const tr = starters(s);
     if (tr.some(t => t[0] === c.t)) {
-      add('Tribe Lines', c.k, lv, () => ({ q: `Which tribe did ${c.f} start on?`, sub: sFull(s), face: face(c.k), opts: [c.t, ...tr.map(t => t[0]).filter(t => t !== c.t)].map(t => ({ t })) }));
+      add('Tribe Lines', c.k, lv, () => ({ q: `Which tribe did ${c.f} start on?`, sub: sFull(s), who: [c.k], opts: [c.t, ...tr.map(t => t[0]).filter(t => t !== c.t)].map(t => ({ t })) }));
       const mates = crew.filter(x => x.t !== c.t && tr.some(t => t[0] === x.t)), t2 = pick(mates).t;
       if (mates.filter(x => x.t === t2).length > 2) add('Odd One Out', c.k, 2, () => ({ q: 'Three of these four started on the same tribe. Who is the odd one out?', sub: sFull(s), opts: [c, ...sample(mates.filter(x => x.t === t2), 3)].map(person), note: `${c.f} started on ${c.t}, the others on ${t2}` }));
     }
     const next = crew.find(x => x.o === c.o + 1);
-    if (next && !next.fin && c.o > 1) add('Boot Order', c.k, 3, () => ({ q: `Who was the next to leave the game after ${c.f}?`, sub: sFull(s), opts: [next, ...others(next, 3, x => x !== c && Math.abs(x.o - next.o) < 7)].map(person) }));
+    if (next && !next.fin && c.o > 1) add('Boot Order', c.k, 3, () => ({ q: `Who was the next to leave the game after ${c.f}?`, sub: sFull(s), who: [c.k], opts: [next, ...others(next, 3, x => x !== c && Math.abs(x.o - next.o) < 7)].map(person) }));
     const sooner = crew.filter(x => x.o < c.o - 1 && x.d < c.d);
     if (c.o > 5 && sooner.length > 2) add('Last One Standing', c.k, c.o > 11 ? 1 : 2, () => ({ q: 'Who lasted the longest in the game?', sub: sFull(s), opts: [c, ...sample(sooner, 3)].map(person), note: `${c.f}: ${c.w ? 'Sole Survivor' : 'left on day ' + c.d}` }));
     if (c.oc) add('Day Jobs', c.k, 2, () => ({ q: 'Which castaway had this day job?', sub: sFull(s), quote: c.oc, plain: true, opts: [c, ...others(c, 3, x => x.oc && x.oc !== c.oc)].map(person) }));
@@ -344,14 +344,14 @@ function buildPool() {
     const crew = bySeason[s], win = crew.find(c => c.w), first = crew.find(c => c.o === 1), fin = crew.filter(c => c.fin && !c.w), S = SE[s], n = sName(s), ft = finalTally(s), jurors = DATA.jury.filter(j => j[0] === s);
     add('Sole Survivor', s, 1, () => ({ q: `Who won ${n}?`, img: logo(s), opts: [win, ...sample(crew.filter(c => c !== win && c.o > crew.length - 8), 3)].map(person), note: `Final vote: ${spell(ft)}` }));
     add('First Boot', s, 2, () => ({ q: `Who was the first to leave ${n}?`, img: logo(s), opts: [first, ...others(first, 3, c => c.o < 8 && c.d !== first.d)].map(person) }));
-    if (fin.length) add('Runner-Up', s, 2, () => { const f = pick(fin); return { q: `Who lost to ${win.f} at the Final Tribal Council?`, sub: sFull(s), opts: [f, ...sample(crew.filter(c => !c.w && !c.fin && c.o > crew.length - 9), 3)].map(person), note: `Final vote: ${spell(ft)}` }; });
+    if (fin.length) add('Runner-Up', s, 2, () => { const f = pick(fin); return { q: `Who lost to ${win.f} at the Final Tribal Council?`, sub: sFull(s), who: [win.k], opts: [f, ...sample(crew.filter(c => !c.w && !c.fin && c.o > crew.length - 9), 3)].map(person), note: `Final vote: ${spell(ft)}` }; });
     const vs = [...new Set(ALL.map(x => SE[x].v))].filter(v => v !== S.v && v.split('-').length === S.v.split('-').length);
     if (vs.length > 2) add('Final Vote', s, 3, () => ({ q: `What was the final jury vote in ${n}?`, img: logo(s), opts: [S.v, ...sample(vs, 3)].map(t => ({ t })), note: spell(ft) }));
     ft.forEach(([k, v]) => {
-      add('Final Vote', 'N' + k, 2, () => ({ q: `How many jury votes did ${C[k].f} get in ${n}?`, face: face(k), opts: counts(v, 0, jurors.length), note: spell(ft) }));
+      add('Final Vote', 'N' + k, 2, () => ({ q: `How many jury votes did ${C[k].f} get in ${n}?`, who: [k], opts: counts(v, 0, jurors.length), note: spell(ft) }));
       if (ft.length > 2 && ft.filter(x => x[1] === v).length === 1) add('Final Vote', 'W' + k, 2, () => ({ q: `Which finalist got exactly ${v} jury vote${v === 1 ? '' : 's'}?`, sub: sFull(s), opts: [k, ...ft.map(x => x[0]).filter(x => x !== k)].map(x => person(C[x])), note: spell(ft) }));
       const yes = jurors.filter(j => j[2] === k), no = jurors.filter(j => j[2] !== k);
-      if (yes.length && no.length > 2) yes.forEach(j => add('Jury Duty', 'V' + j[1], 3, () => ({ q: yes.length === 1 ? `Who was the only juror to vote for ${C[k].f}?` : `${C[k].f} got ${v} jury votes. Which of these jurors was one of them?`, sub: sFull(s), opts: [j, ...sample(no, 3)].map(x => person(C[x[1]])), note: `Voted for ${C[k].n}: ${yes.map(x => C[x[1]].n).join(', ')}` })));
+      if (yes.length && no.length > 2) yes.forEach(j => add('Jury Duty', 'V' + j[1], 3, () => ({ q: yes.length === 1 ? `Who was the only juror to vote for ${C[k].f}?` : `${C[k].f} got ${v} jury votes. Which of these jurors was one of them?`, sub: sFull(s), who: [k], opts: [j, ...sample(no, 3)].map(x => person(C[x[1]])), note: `Voted for ${C[k].n}: ${yes.map(x => C[x[1]].n).join(', ')}` })));
     });
     const m = S.tr.find(t => t[2] === 'M' && !S.tr.some(x => x !== t && x[0] === t[0])), ms = ALL.filter(x => x !== s && on.has(x)).map(x => SE[x].tr.find(t => t[2] === 'M')?.[0]).filter(t => t && t !== m?.[0]);
     if (m && ms.length > 2) add('Merge Feast', s, 2, () => ({ q: `What was the merged tribe called in ${n}?`, img: logo(s), opts: [m[0], ...sample(ms, 3)].map(t => ({ t })) }));
@@ -369,32 +369,31 @@ function buildPool() {
   inS(DATA.councils).forEach(([s, e, day, tribe, out, votes]) => {
     const at = votes.map(v => C[v[0]]), n = sName(s), where = `the ${tribe} Tribal Council on day ${day}`, tl = tally(votes.map(v => v[1])), note = `The votes: ${spell(tl)}`, vote = tl.map(x => x[1]).join('-');
     const near = [...new Set(DATA.councils.filter(c => Math.abs(c[5].length - votes.length) < 2).map(c => tally(c[5].map(v => v[1])).map(x => x[1]).join('-')))].filter(v => v !== vote);
-    if (near.length > 2) add('Read The Votes', 'T' + out, 3, () => ({ q: `What was the vote when ${C[out].f} went home on day ${day}?`, sub: sFull(s), face: face(out), opts: [vote, ...sample(near, 3)].map(t => ({ t })), note }));
-    add('Read The Votes', 'N' + out, 3, () => ({ q: `How many votes did ${C[out].f} get when they were voted out on day ${day}?`, sub: `${sFull(s)}, ${votes.length} votes cast`, face: face(out), opts: counts(tl[0][1], 2, votes.length), note }));
-    if (tl.length > 1 && at.length > 4 && tl.filter(x => x[1] === tl[1][1]).length === 1) { const k = tl[1][0], v = tl[1][1], safe = at.filter(c => c.k !== k && c.k !== out && !tl.some(x => x[0] === c.k)); if (safe.length > 1) add('Read The Votes', 'R' + out, 3, () => ({ q: `Who else got ${v} vote${v === 1 ? '' : 's'} the night ${C[out].f} went home?`, sub: `${sFull(s)}, day ${day}`, opts: [C[k], ...sample(safe, 3)].map(person), note })); }
+    if (near.length > 2) add('Read The Votes', 'T' + out, 3, () => ({ q: `What was the vote when ${C[out].f} went home on day ${day}?`, sub: sFull(s), who: [out], opts: [vote, ...sample(near, 3)].map(t => ({ t })), note }));
+    add('Read The Votes', 'N' + out, 3, () => ({ q: `How many votes did ${C[out].f} get when they were voted out on day ${day}?`, sub: `${sFull(s)}, ${votes.length} votes cast`, who: [out], opts: counts(tl[0][1], 2, votes.length), note }));
+    if (tl.length > 1 && at.length > 4 && tl.filter(x => x[1] === tl[1][1]).length === 1) { const k = tl[1][0], v = tl[1][1], safe = at.filter(c => c.k !== k && c.k !== out && !tl.some(x => x[0] === c.k)); if (safe.length > 1) add('Read The Votes', 'R' + out, 3, () => ({ q: `Who else got ${v} vote${v === 1 ? '' : 's'} the night ${C[out].f} went home?`, sub: `${sFull(s)}, day ${day}`, who: [out], opts: [C[k], ...sample(safe, 3)].map(person), note })); }
     // the boot is always an option, and is the right answer only as often as someone voted elsewhere
     const stray = votes.filter(v => v[1] !== out), along = votes.filter(v => v[1] === out);
-    [...stray, ...along.slice(0, stray.length)].forEach(([a, b]) => { const w = at.filter(c => c.k !== b && c.k !== a && c.k !== out), fill = b === out || a === out ? [] : [C[out]]; if (w.length + fill.length > 2) add('Read The Votes', s + '.' + day + tribe + a, 3, () => ({ q: `${C[out].f} went home at ${where}. Who did ${C[a].f} vote for?`, sub: sFull(s), opts: [C[b], ...fill, ...sample(w, 3 - fill.length)].map(person), note })); });
+    [...stray, ...along.slice(0, stray.length)].forEach(([a, b]) => { const w = at.filter(c => c.k !== b && c.k !== a && c.k !== out), fill = b === out || a === out ? [] : [C[out]]; if (w.length + fill.length > 2) add('Read The Votes', s + '.' + day + tribe + a, 3, () => ({ q: `${C[out].f} went home at ${where}. Who did ${C[a].f} vote for?`, sub: sFull(s), who: [...new Set([out, a])], opts: [C[b], ...fill, ...sample(w, 3 - fill.length)].map(person), note })); });
     const against = stray.filter(v => v[0] !== out);
-    if (along.length > 2) against.forEach(([a]) => add('Read The Votes', 'D' + a + out, 3, () => ({ q: `Which of these players did NOT vote for ${C[out].f} the night they went home?`, sub: `${sFull(s)}, day ${day}`, opts: [a, ...sample(along, 3).map(v => v[0])].map(k => person(C[k])), note })));
-    if (against.length > 2) along.forEach(([a]) => add('Read The Votes', 'F' + a + out, 3, () => ({ q: `Which of these players voted to send ${C[out].f} home?`, sub: `${sFull(s)}, day ${day}`, opts: [a, ...sample(against, 3).map(v => v[0])].map(k => person(C[k])), note })));
+    if (along.length > 2) against.forEach(([a]) => add('Read The Votes', 'D' + a + out, 3, () => ({ q: `Which of these players did NOT vote for ${C[out].f} the night they went home?`, sub: `${sFull(s)}, day ${day}`, who: [out], opts: [a, ...sample(along, 3).map(v => v[0])].map(k => person(C[k])), note })));
+    if (against.length > 2) along.forEach(([a]) => add('Read The Votes', 'F' + a + out, 3, () => ({ q: `Which of these players voted to send ${C[out].f} home?`, sub: `${sFull(s)}, day ${day}`, who: [out], opts: [a, ...sample(against, 3).map(v => v[0])].map(k => person(C[k])), note })));
     if (at.length > 4 && bySeason[s].filter(c => c.d === day).length === 1) add('Read The Votes', 'O' + s + '.' + day + tribe, 2, () => ({ q: `Who was voted out at ${where}?`, sub: sFull(s), opts: [C[out], ...sample(at.filter(c => c.k !== out), 3)].map(person), note }));
   });
   // curveballs: not everyone goes home on votes. Each odd exit is paired with a regular boot, so "Voted out" is right half the time
   const paired = new Set();
   CAST.filter(c => on.has(c.s) && oddExit(c)).forEach(c => {
     const booted = bySeason[c.s].filter(x => /voted out/.test(x.r)).sort((a, b) => Math.abs(a.o - c.o) - Math.abs(b.o - c.o)), end = oddExit(c);
-    const how = (x, a) => add('Read The Votes', 'H' + x.k, 2, () => ({ q: `How did ${x.f} leave the game on day ${x.d}?`, sub: sFull(x.s), face: face(x.k), opts: [a, ...(x === c ? ['Voted out'] : [end]), ...sample(EXITS.filter(e => e !== end), 2)].map(t => ({ t })) }));
+    const how = (x, a) => add('Read The Votes', 'H' + x.k, 2, () => ({ q: `How did ${x.f} leave the game on day ${x.d}?`, sub: sFull(x.s), who: [x.k], opts: [a, ...(x === c ? ['Voted out'] : [end]), ...sample(EXITS.filter(e => e !== end), 2)].map(t => ({ t })) }));
     if (!DATA.trivia.some(t => t[5] && t[5].includes(c.k) && /^How (did|was) .*(leave|eliminated|lose to)/.test(t[2]))) { how(c, end); const b = booted.find(x => !paired.has(x.k)); if (b) { paired.add(b.k); how(b, 'Voted out'); } }
     add('Read The Votes', 'X' + c.k, 2, () => ({ q: 'Three of these four were voted out. Who left the game another way?', sub: sFull(c.s), opts: [c, ...sample(booted.slice(0, 8), 3)].map(person), note: `${c.f}, day ${c.d}: ${end.toLowerCase()}` }));
   });
-  inS(DATA.jury).forEach(([s, j, f]) => { const fs = bySeason[s].filter(c => c.fin || c.w); add('Jury Duty', j, 2, () => ({ q: `Who did ${C[j].f} vote for to win?`, sub: sFull(s), face: face(j), opts: [C[f], ...fs.filter(c => c.k !== f)].map(person) })); });
+  inS(DATA.jury).forEach(([s, j, f]) => { const fs = bySeason[s].filter(c => c.fin || c.w); add('Jury Duty', j, 2, () => ({ q: `Who did ${C[j].f} vote for to win?`, sub: sFull(s), who: [j], opts: [C[f], ...fs.filter(c => c.k !== f)].map(person) })); });
   inS(DATA.imm).forEach(([s, n, k]) => add('Immunity Run', s + '.' + n, n < 5 ? 2 : 3, () => ({ q: `Who won individual immunity with ${n} players left?`, sub: sFull(s), opts: [C[k], ...sample(bySeason[s].filter(c => c.k !== k && c.o > bySeason[s].length - n), 3)].map(person) })));
   DATA.idol.map(k => C[k]).filter(c => on.has(c.s)).forEach(c => { if (others(c, 3, x => !idols.has(x.k)).length > 2) add('Idol Hands', c.k, fame(c) === 1 ? 1 : 2, () => ({ q: 'Which of these castaways found a hidden immunity idol?', sub: sFull(c.s), opts: [c, ...others(c, 3, x => !idols.has(x.k))].map(person) })); });
   // who: castaways each answer names; about: castaways the question names
-  const faces = ks => ks ? ks.map(face) : null;
-  inS(DATA.trivia).forEach(([s, lv, q, o, who, about]) => add('Island Trivia', s + q.slice(0, 40), lv, () => ({ q, sub: sFull(s), face: faces(about), opts: o.map((t, i) => ({ t, img: who ? faces(who[i]) : null })) })));
-  inS(DATA.tf).forEach(([s, lv, q, yes, note, about]) => add('Fact Or Fib', s + q.slice(0, 40), lv, () => ({ q, sub: `${sFull(s)}. True or false?`, note, face: faces(about), opts: yes ? [{ t: 'True' }, { t: 'False' }] : [{ t: 'False' }, { t: 'True' }] })));
+  inS(DATA.trivia).forEach(([s, lv, q, o, who, about]) => add('Island Trivia', s + q.slice(0, 40), lv, () => ({ q, sub: sFull(s), who: about, opts: o.map((t, i) => ({ t, img: who?.[i]?.map(face) })) })));
+  inS(DATA.tf).forEach(([s, lv, q, yes, note, about]) => add('Fact Or Fib', s + q.slice(0, 40), lv, () => ({ q, sub: `${sFull(s)}. True or false?`, note, who: about, opts: yes ? [{ t: 'True' }, { t: 'False' }] : [{ t: 'False' }, { t: 'True' }] })));
 }
 const WEIGHT = { 'Island Trivia': 6, 'Who Said It': 6, 'Name That Season': 4, 'Read The Votes': 3, 'Fact Or Fib': 2.5, 'Final Vote': 2.5, 'Jury Duty': 2, 'Name That Castaway': 2, 'Pick The Face': 1.5, 'Challenge Recall': 1.5 };
 const LEVELS = { casual: [.75, .25, 0], mixed: [.35, .42, .23], superfan: [0, .4, .6] };
@@ -509,7 +508,8 @@ async function ask(head) {
   show(h('section.panel', null,
     opt.timer && h('div.fuse', null, fuse),
     h('div.row', { style: 'justify-content:space-between' }, h('span.tag', null, `${head ? head + ': ' : ''}${q.type}`), h('span.tag', null, `${q.pts} points`)),
-    q.img && h('img.shot', { src: q.img, alt: '', style: q.img.includes('logos') ? 'max-height:8.125rem;border:0;box-shadow:none' : '' }), q.face?.length > 0 && h('div.shots', null, [q.face].flat().map(src => h('img.shot.face', { src, alt: '' }))),
+    q.img && h('img.shot', { src: q.img, alt: '', style: q.img.includes('logos') ? 'max-height:8.125rem;border:0;box-shadow:none' : '' }), q.face && h('img.shot.face', { src: q.face, alt: '' }),
+    q.who?.length > 0 && h('div.shots' + (q.opts.some(o => o.img) ? '.small' : ''), null, q.who.map(k => h('figure', null, h('img.shot.face', { src: face(k), alt: '' }), q.who.length > 1 && h('figcaption', null, C[k].n)))),
     h('h2.ask', null, q.q), q.sub && h('p.mute', { style: 'margin:0 0 .875rem' }, q.sub),
     q.quote && h('div.paper' + (q.plain ? '' : '.said'), null, q.plain ? q.quote : `\u201c${q.quote}\u201d`),
     h('div.opts' + (q.faces ? '.faces' : ''), null, all), foot));
@@ -682,7 +682,7 @@ async function gridGame() {
   const cols = sample(RULES.filter(r => rows.every(s => bySeason[s].filter(r[1]).length > 1)), 3), used = new Set(), own = Array(9).fill(null), foot = h('div.foot'), status = h('span.verdict'), find = h('div.find'), side = h('div.side', null, status, find, foot), cells = own.map((_, i) => h('button.cell', { type: 'button', 'aria-label': `${sName(rows[Math.floor(i / 3)])}, ${cols[i % 3][0]}` }));
   const names = new Map(), LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
   // everyone goes in once, findable by any name they have played under
-  for (const c of CAST) if (opt.seasons.includes(c.s) || rows.includes(c.s)) { const e = names.get(c.pid); names.set(c.pid, { pid: c.pid, f: c.f, all: `${e ? e.all : ''} ${c.f} ${c.n}`.toLowerCase() }); }
+  for (const c of CAST) if (opt.seasons.includes(c.s) || rows.includes(c.s)) { const e = names.get(c.pid); names.set(c.pid, { pid: c.pid, k: c.k, f: c.f, all: `${e ? e.all : ''} ${c.f} ${c.n}`.toLowerCase() }); }
   const rank = (n, v) => n.f.toLowerCase().startsWith(v) * 2 + n.all.includes(' ' + v);
   const search = v => [...names.values()].filter(n => n.all.includes(v) && !used.has(n.pid)).sort((a, b) => rank(b, v) - rank(a, v) || a.f.localeCompare(b.f));
   let turns = solo ? 10 : 16, line = null;
@@ -693,7 +693,7 @@ async function gridGame() {
     const [cell, pid] = await new Promise(ok => cells.forEach((b, i) => b.onclick = () => {
       if (own[i] != null) return; cells.forEach(x => x.classList.toggle('sel', x === b));
       const ul = h('ul'), inp = h('input', { type: 'text', placeholder: 'Type a castaway\'s name', 'aria-label': 'Castaway name', autocomplete: 'off',
-        oninput() { const v = inp.value.trim().toLowerCase(); ul.replaceChildren(...(v.length < 2 ? [] : search(v)).map(n => h('li', null, h('button', { type: 'button', onclick: () => ok([i, n.pid]) }, n.f)))); },
+        oninput() { const v = inp.value.trim().toLowerCase(); ul.replaceChildren(...(v.length < 2 ? [] : search(v)).map(n => h('li', null, h('button', { type: 'button', onclick: () => ok([i, n.pid]) }, h('img', { src: face(n.k), alt: '', loading: 'lazy' }), n.f)))); },
         onkeydown(e) { if (e.key === 'Enter') ul.querySelector('button')?.click(); } });
       find.replaceChildren(h('div.for', null, h('b', null, sFull(rows[Math.floor(i / 3)])), h('span', null, cols[i % 3][0]), h('button.shut', { type: 'button', 'aria-label': 'Close', onclick() { find.replaceChildren(); cells.forEach(x => x.classList.remove('sel')); } }, '\u00d7')), inp, ul); inp.focus({ preventScroll: true });
     }));
