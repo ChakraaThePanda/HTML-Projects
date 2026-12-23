@@ -107,6 +107,8 @@
       text: 'Reflex game: clear the highlighted lane\'s tile before it reaches the bottom while the speed keeps climbing.' },
     { kind: 'games', folder: 'MTG-Decklists', name: 'MTG Decklists',
       text: 'Guessing game built from our past Magic: The Gathering decklists over the years.' },
+    { kind: 'games', folder: 'Survivor-Trivia', name: 'Outwit, Outplay, Outquiz',
+      text: 'Survivor quiz and minigames for two, from Tree Mail to the final vote.' },
     { kind: 'games', folder: 'WTTG-K3RN3LC0MP1L3R', name: 'K3RN3L C0MP1L3R',
       text: 'Practice the K3RN3LC0MP1L3R minigame from Welcome to the Game.' },
     { kind: 'tools', folder: 'WoW-Forever-Macro-Creator', name: 'WoW Forever Macro Creator',
@@ -117,6 +119,7 @@
       text: 'Weighted random picker for choosing which games go in your next Archipelago seed.' },
   ];
 
+  PROJECTS.sort((a, b) => a.name.localeCompare(b.name)); // shown by name, whatever order they are listed in
   for (const p of PROJECTS) {
     const card = document.createElement('article');
     card.className = 'card';

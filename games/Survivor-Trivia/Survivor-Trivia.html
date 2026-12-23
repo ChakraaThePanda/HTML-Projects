@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Outwit, Outplay, Outquiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff8a2a' d='M16 0c1 6 7 8 7 14a7 7 0 0 1-14 0c0-5 6-7 7-14z'/%3E%3Cpath fill='%238a5a2d' d='M10 19h12l-3 13h-6z'/%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,500&family=Permanent+Marker&display=swap" rel="stylesheet" />
+<!-- letters only: this font's digits are hard to read, so numbers fall back to the body font -->
+<link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%20!%3F.%2C'%26%3A-&display=swap" rel="stylesheet" />
+<style>
+  /* Alegreya Sans ExtraBold digits, SIL Open Font License */
+  @font-face { font-family: 'Totem Digits'; src: url(data:font/woff2;base64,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) format('woff2'); unicode-range: U+30-39; size-adjust: 104%; }
+  :root {
+    color-scheme: dark;
+    --p1: #ff7a2f; --p2: #2fb8c9;
+    --ink: #fbf1dc; --mute: #c9b893; --panel: rgba(24,15,9,.93); --panel2: rgba(58,37,21,.9); --line: #7a5430;
+    --gold: #ffc64d; --good: #7fcf5a; --bad: #ef5a3c; --paper: #ecd9ae; --paper-ink: #2b1a0c;
+    --display: 'Totem Digits', 'Caesar Dressing', 'Alegreya Sans', 'Segoe UI', sans-serif; --hand: 'Permanent Marker', 'Comic Sans MS', cursive;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: clamp(16px, min(.95vw, 1.65vh), 32px); -webkit-text-size-adjust: 100%; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; font: 500 1.125rem/1.45 'Alegreya Sans', 'Segoe UI', sans-serif; font-variant-numeric: lining-nums; color: var(--ink); background: #0d0a10; overflow-x: hidden; touch-action: manipulation; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* scenery */
+  #sky { position: fixed; inset: 0; z-index: -2; transition: opacity 1s; background: linear-gradient(#16213f 0%, #5b2d53 38%, #d9602f 62%, #f6a748 71%, #2b3a4f 71.3%, #101a28 100%); }
+  body[data-scene=challenge] #sky { background: linear-gradient(#0c5f86 0%, #2f9fb5 45%, #a9dccf 70%, #12768a 70.3%, #07394b 100%); }
+  body[data-scene=tribal] #sky { background: radial-gradient(ellipse at 50% 105%, #a83c10 0%, #4c1a0c 35%, #160a0b 70%, #080508 100%); }
+  #land { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; fill: #0b0a0d; }
+  #land svg { position: absolute; bottom: 0; } .palms { height: 72vh; overflow: visible; } .palms.l { left: 0; } .palms.r { right: 0; } .ground { left: 0; width: 100%; height: 10vh; }
+  @media (max-width: 620px) { .palms { height: 50vh; } }
+  .torch { position: fixed; bottom: 0; z-index: -1; width: .875rem; height: 34vh; border-radius: .375rem .375rem 0 0; background: linear-gradient(90deg, #2a170b, #6b4322 45%, #2a170b); pointer-events: none; }
+  .torch.l { left: 2.5vw; } .torch.r { right: 2.5vw; }
+  .torch::before { content: ''; position: absolute; left: -.5625rem; top: -.625rem; width: 2rem; height: 1.625rem; border-radius: .25rem .25rem .625rem .625rem; background: repeating-linear-gradient(20deg, #7b5a35 0 .25rem, #4c331b .25rem .5rem); }
+  .torch i { position: absolute; left: 50%; top: -4.625rem; width: 2.5rem; height: 4.375rem; margin-left: -1.25rem; border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%; background: radial-gradient(ellipse at 50% 85%, #fff6c4 0 14%, #ffc23c 34%, #f2661d 62%, transparent 74%); filter: drop-shadow(0 0 1.625rem #ff8a2a); transform-origin: 50% 100%; animation: flame 1.1s ease-in-out infinite alternate; }
+  .torch.r i { animation-delay: -.6s; }
+  @keyframes flame { 0% { transform: scale(1,1) skewX(2deg); } 35% { transform: scale(.88,1.13) skewX(-5deg); } 70% { transform: scale(1.07,.94) skewX(4deg); } 100% { transform: scale(.94,1.08) skewX(-2deg); } }
+  @media (max-width: 1080px) { .torch { display: none; } }
+
+  .wrap { width: min(61.25rem, 100%); margin: 0 auto; padding: .875rem 1rem .5rem; }
+
+  /* top bar */
+  #bar { display: flex; align-items: stretch; gap: .625rem; margin-bottom: .875rem; }
+  .plate { flex: 1; min-width: 0; padding: .5rem .875rem; border-radius: .625rem; background: var(--panel); border: 2px solid transparent; border-left: .5rem solid var(--c); transition: border-color .2s, transform .2s; }
+  .plate.on { border-color: var(--c); }
+  .plate b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; }
+  .plate .pts { font: 800 1.7rem/1 'Alegreya Sans', sans-serif; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+  .plate .bag { display: flex; gap: .25rem; margin-top: .25rem; min-height: 1.375rem; }
+  .plate .bag svg { width: 1.375rem; height: 1.375rem; }
+  .tools { display: flex; gap: .375rem; align-items: center; }
+  .tools button { width: 2.625rem; height: 2.125rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; padding: 0; }
+  .rnd { display: none; font-weight: 700; color: var(--mute); }
+  .tools button.off { opacity: .45; } .tools .sure { background: #a8321a; font-size: .72rem; font-weight: 800; }
+  .tools svg { width: 1.25rem; height: 1.25rem; }
+  #menuTools { position: absolute; right: 1rem; top: .875rem; }
+
+  /* type */
+  h1 { font: 400 clamp(2.5rem, 8vw, 5.2rem)/.95 var(--display); text-align: center; margin: 0 0 .75rem; color: #ffe3a1; text-shadow: 0 3px 0 #7c2f0d, 0 .5rem 1.625rem rgba(0,0,0,.75); text-wrap: balance; }
+  h2 { font: 400 clamp(1.7rem, 4.6vw, 2.5rem)/1.05 var(--display); margin: 0 0 .5rem; color: #ffe3a1; text-wrap: balance; }
+  h2.ask { margin-top: .375rem; font: 800 clamp(1.3rem, 3vw, 1.65rem)/1.2 'Alegreya Sans', 'Segoe UI', sans-serif; }
+  h3 { font: 400 1.3rem/1.1 var(--display); margin: 1.375rem 0 .5rem; color: var(--gold); }
+  .lead { text-wrap: balance; text-align: center; font-size: 1.15rem; margin: 0 0 1.375rem; text-shadow: 0 2px .5rem #000; }
+  .panel { background: var(--panel); border: 2px solid var(--line); border-radius: .875rem; padding: clamp(1rem, 3vw, 1.75rem); box-shadow: 0 .875rem 2.5rem rgba(0,0,0,.45); animation: rise .3s ease-out; }
+  @keyframes rise { from { transform: translateY(.875rem); opacity: 0; } }
+  .mute { color: var(--mute); text-wrap: pretty; }
+  .center { text-align: center; }
+  .row { display: flex; gap: .625rem; flex-wrap: wrap; align-items: center; }
+  .row.mid { justify-content: center; }
+  .tag { display: inline-block; font-weight: 700; font-size: .92rem; color: var(--mute); }
+
+  /* buttons */
+  .btn { border: 0; border-radius: .625rem; padding: .75rem 1.5rem; background: linear-gradient(#ff9a3d, #d9531b); color: #1d0d04; font: 400 1.3rem/1.1 var(--display); box-shadow: 0 .25rem 0 #7c2f0d; transition: transform .08s, box-shadow .08s, filter .15s; }
+  @media (hover: hover) { .btn:hover { filter: brightness(1.1); } } .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #7c2f0d; }
+  .btn:disabled { filter: grayscale(.8) brightness(.7); cursor: default; }
+  .btn.alt { background: var(--panel2); color: var(--ink); box-shadow: 0 .25rem 0 #26160b; }
+  .btn.small { font-size: 1.02rem; padding: .5625rem 1rem; }
+  .seg { display: inline-flex; border: 2px solid var(--line); border-radius: .625rem; overflow: hidden; flex-wrap: wrap; }
+  .seg button { border: 0; background: transparent; padding: .5625rem 1rem; font-weight: 700; }
+  .seg button[aria-pressed=true] { background: var(--gold); color: #2b1a0c; }
+  input[type=text] { width: 100%; padding: .625rem .875rem; border-radius: .625rem; border: 2px solid var(--line); background: #150c06; font-weight: 700; }
+
+  /* setup */
+  .setup { display: grid; gap: 0 2rem; } .setup h3 { margin-top: 1rem; }
+  @media (min-width: 900px) { html { font-size: clamp(13px, min(.95vw, 1.65vh), 32px); } .wrap:has(.menu) { width: min(76rem, 100%); } .menu { padding: 1.25rem 1.75rem; } .setup { grid-template-columns: 1fr auto; } .menu .seasons { grid-template-columns: repeat(10, 1fr); } .menu .season img { width: 100%; height: 3.4rem; } .menu .games { grid-template-columns: repeat(4, 1fr); } .menu .mode { padding: .625rem .875rem; font-size: 1rem; line-height: 1.25; } .menu .mode b { font-size: 1.25rem; } .menu .foot { min-height: 0; } }
+  /* the page fills the screen, with the links along the bottom */
+  .wrap { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; } #stage { flex: 1; } #stage:has(.hero) { display: flex; }
+  .hero { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 3rem 0 6vh; }
+  footer { margin-top: .75rem; }
+  .links { display: flex; gap: .625rem; justify-content: center; flex-wrap: wrap; font-size: .95rem; }
+  .links a { color: var(--mute); text-decoration: none; display: inline-flex; align-items: center; gap: .375rem; padding: .375rem 0; }
+  @media (hover: hover) { .links a:hover { color: var(--gold); } }
+  .footer-icon { width: .9375rem; height: .9375rem; fill: var(--gold); transform: translateY(-.07rem); } .ldot { color: var(--gold); font-size: .5625rem; align-self: center; transform: translateY(-.03rem); } /* this font sits high in its line */
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem; }
+  .mode { display: flex; flex-direction: column; text-align: left; padding: 1.125rem; border-radius: .875rem; border: 2px solid var(--line); background: var(--panel); transition: transform .15s, border-color .15s; }
+  @media (hover: hover) { .mode:hover { transform: translateY(-.25rem); border-color: var(--gold); } }
+  .mode b { display: block; font: 400 1.55rem/1.1 var(--display); color: var(--gold); margin-bottom: .375rem; }
+  .leaders { margin-top: .875rem; padding: 1.125rem; } .leaders h2 { font-size: 1.75rem; margin: 0; } .leaders > div { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 2.25rem; } .leaders h3 { margin: 1rem 0 .25rem; }
+  .leaders table { width: 100%; border-collapse: collapse; } .leaders th { color: var(--mute); font-size: .9rem; font-weight: 700; } .leaders th, .leaders td { padding: .3125rem 0; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(122,84,48,.5); } .leaders tbody tr:last-child td { border-bottom: 0; }
+  .leaders :is(th, td):first-child { text-align: left; width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; } .leaders :is(th, td) + * { padding-left: 1.25rem; } .leaders td { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; } .leaders .top td { color: var(--gold); }
+  .names { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .names label { border-left: .5rem solid var(--c); padding-left: .625rem; border-radius: .375rem; font-weight: 700; }
+  .seasons { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+  .season { padding: .375rem; border-radius: .625rem; border: 2px solid var(--line); background: #150c06; opacity: .38; filter: grayscale(1); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .82rem; line-height: 1.1; font-weight: 700; }
+  .season[aria-pressed=true] { opacity: 1; filter: none; border-color: var(--gold); }
+  .season img { width: 5.25rem; height: 3.875rem; object-fit: contain; }
+  @media (max-width: 720px) { .modes, .leaders > div { grid-template-columns: 1fr; } }
+
+  /* questions */
+  .shot { display: block; margin: .625rem auto 1rem; max-width: 100%; max-height: 42vh; border-radius: .5rem; border: .5rem solid #efe3c6; box-shadow: 0 .5rem 1.625rem rgba(0,0,0,.6); transform: rotate(-.7deg); }
+  .shot.face { width: 11.875rem; } .shots { display: flex; justify-content: center; gap: 1rem; } .shots .shot { margin-inline: 0; min-width: 0; } .shots .shot:nth-child(even) { transform: rotate(.8deg); }
+  .paper { position: relative; background: radial-gradient(ellipse at 30% 20%, #f6e8c3, var(--paper) 60%, #cfae74); color: var(--paper-ink); border-radius: .3125rem .5625rem .25rem .6875rem; padding: 1.125rem 1.5rem; margin: 0 auto 1.125rem; max-width: 42.5rem; font-size: 1.22rem; line-height: 1.4; box-shadow: 0 .5rem 1.375rem rgba(0,0,0,.5); }
+  .paper.said { font-style: italic; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; }
+  .opts.faces { grid-template-columns: repeat(4, 1fr); }
+  .opt { position: relative; min-height: 3.875rem; padding: .625rem .875rem; border-radius: .625rem; border: 2px solid var(--line); background: var(--panel2); font-weight: 700; font-size: 1.1rem; line-height: 1.2; display: flex; align-items: center; gap: .75rem; text-align: left; transition: border-color .12s, transform .12s; }
+  @media (hover: hover) { .opt:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); } }
+  .opt img { width: 3.875rem; height: 3.875rem; object-fit: cover; object-position: top; border-radius: .375rem; flex: none; }
+  .opts.faces .opt { flex-direction: column; justify-content: center; text-align: center; padding: .5rem; }
+  .opts.faces .opt img { width: 100%; height: auto; aspect-ratio: 1; }
+  .opt:disabled { cursor: default; } .later { visibility: hidden; }
+  .opt.right { background: #2f6b2a; border-color: var(--good); } .opt.wrong { background: #7b2414; border-color: var(--bad); } .opt.gone { opacity: .2; }
+  @media (max-width: 620px) { .opts { grid-template-columns: 1fr; } .opts.faces { grid-template-columns: 1fr 1fr; } }
+  .foot { min-height: 3rem; margin-top: 1rem; display: flex; gap: .625rem; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; }
+  .verdict { font: 400 1.45rem/1.1 var(--display); } .verdict.ok { color: var(--good); } .verdict.no { color: #ff8468; }
+  .fuse { height: .5rem; border-radius: .25rem; background: #150c06; overflow: hidden; margin-bottom: .875rem; }
+  .fuse i { display: block; height: 100%; background: linear-gradient(90deg, #d9531b, var(--gold)); transform-origin: left; }
+
+  /* castaway cards */
+  .crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.125rem, 1fr)); gap: .625rem; }
+  .crew.tight { display: flex; flex-wrap: wrap; justify-content: center; } .crew.tight .cw { width: 6.5rem; }
+  .cw { position: relative; padding: .3125rem .3125rem .4375rem; border-radius: .625rem; border: 2px solid var(--line); background: var(--panel2); text-align: center; font-weight: 700; font-size: .96rem; line-height: 1.1; transition: transform .12s, filter .4s, border-color .12s; }
+  .cw img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: .375rem; margin-bottom: .3125rem; }
+  @media (hover: hover) { button.cw:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--gold); } }
+  .cw:disabled { cursor: default; }
+  .cw.out img { filter: grayscale(1) brightness(.55); } .cw.picked { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); } .cw.good { border-color: var(--good); } .cw.doomed { border-color: var(--bad); }
+  .cw .no { position: absolute; left: 50%; top: 32%; transform: translate(-50%,-50%); font: 400 2.4rem/1 var(--display); color: var(--gold); text-shadow: 0 2px .5rem #000; }
+  .shake { animation: shake .35s; } @keyframes shake { 25% { transform: translateX(-.4375rem); } 50% { transform: translateX(.375rem); } 75% { transform: translateX(-.25rem); } }
+  .lives { display: inline-flex; gap: .5rem; } .lives svg { width: 1.875rem; height: 2.5rem; } .lives .dead .fire { display: none; }
+
+  /* votes */
+  .urn { display: flex; flex-wrap: wrap; gap: .625rem; justify-content: center; min-height: 5.5rem; margin: .875rem 0; }
+  .vote { background: linear-gradient(100deg, #f4e6c0, var(--paper) 55%, #cda96c); color: #17233d; font: 400 1.35rem/1 var(--hand); padding: 1.25rem 1.125rem; min-width: 7.25rem; text-align: center; border-radius: .25rem .4375rem 3px .5rem; box-shadow: 0 .3125rem .875rem rgba(0,0,0,.5); animation: unfold .45s ease-out; }
+  .vote:nth-child(odd) { rotate: -2deg; } .vote:nth-child(3n) { rotate: 2.5deg; }
+  .vote.big { font-size: clamp(1.8rem, 6vw, 3rem); padding: 2.125rem 2.5rem; }
+  @keyframes unfold { from { transform: scaleX(.08); opacity: 0; } }
+
+  /* sort */
+  .tribes { display: flex; gap: .75rem; margin-top: 1rem; }
+  .tribes button { flex: 1; min-height: 5.75rem; border: 3px solid rgba(255,255,255,.35); border-radius: .75rem; background: var(--t); color: var(--ti); font: 400 1.5rem/1.1 var(--display); }
+  @media (hover: hover) { .tribes button:hover { filter: brightness(1.12); } }
+  .sortface { width: 13.125rem; margin: 0 auto; text-align: center; font-weight: 800; font-size: 1.25rem; }
+  .sortface img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: .625rem; border: .375rem solid #efe3c6; }
+  .pips { display: flex; gap: .375rem; justify-content: center; margin: .75rem 0; } .pips i { width: 1rem; height: 1rem; border-radius: 50%; background: #150c06; border: 2px solid var(--line); } .pips .y { background: var(--good); } .pips .n { background: var(--bad); }
+
+  /* puzzle, matching, grid, hunt */
+  .puzzle { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; width: min(100%, 40rem, 72vh); margin: 0 auto .875rem; aspect-ratio: 3 / 2; padding: .375rem; background: #efe3c6; border-radius: .5rem; box-shadow: 0 .5rem 1.625rem rgba(0,0,0,.6); }
+  .piece { border: 0; padding: 0; min-width: 0; min-height: 0; background-color: #5a3718; transition: transform .12s; } .piece:disabled { cursor: default; } .piece.held { transform: scale(.88); outline: .25rem solid var(--gold); outline-offset: 0; z-index: 1; }
+  @media (hover: hover) { .piece:hover:not(:disabled) { filter: brightness(1.15); } } .puzzle.whole { gap: 0; width: min(100%, 26rem, 40vh); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: .625rem; max-width: 40rem; margin: 0 auto; }
+  .card { aspect-ratio: 1; border: 2px solid var(--line); border-radius: .625rem; background: repeating-linear-gradient(45deg, #5a3718 0 .625rem, #6b4320 .625rem 1.25rem); display: grid; place-items: center; overflow: hidden; padding: 0; font-weight: 800; text-align: center; line-height: 1.1; }
+  .card.up { background: var(--panel2); } .card img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .card img.logo { object-fit: contain; object-position: center; padding: .5rem; }
+  .card.done { border: .25rem solid var(--c); } .card:not(.up) > * { visibility: hidden; }
+  .grid { display: grid; grid-template-columns: 1.05fr repeat(3, 1fr); gap: .5rem; max-width: 37.5rem; margin: 0 auto; }
+  .grid .head { text-wrap: balance; display: grid; place-items: center; text-align: center; font-weight: 800; font-size: clamp(.8rem, 2.2vw, 1rem); line-height: 1.1; padding: .25rem; }
+  .grid .head img { width: 100%; max-height: 5.25rem; object-fit: contain; }
+  .cell { aspect-ratio: 1; border-radius: .625rem; border: 2px solid var(--line); background: var(--panel2); padding: 0; overflow: hidden; position: relative; font-weight: 800; font-size: .86rem; line-height: 1.05; }
+  @media (hover: hover) { .cell:hover:not(:disabled) { border-color: var(--gold); } } .cell.sel { border-color: var(--gold); } .cell.own { border: .3125rem solid var(--c); }
+  .cell img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .cell span { position: absolute; inset: auto 0 0 0; background: rgba(0,0,0,.72); padding: 3px; }
+  .board { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(13rem, 1fr); gap: 1.5rem; align-items: start; } .board .grid { width: min(100%, 37.5rem, max(66vh, 24rem)); }
+  .side { padding-top: 3rem; } .side .verdict { display: block; text-align: center; } .side .foot:empty { display: none; }
+  .find { margin-top: 1rem; } .find .for { position: relative; text-align: center; margin-bottom: .625rem; } .for b, .for span { display: block; } .for span { color: var(--mute); }
+  .shut { display: none; position: absolute; right: 0; top: 0; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel2); font-size: 1.5rem; line-height: 1; padding: 0; }
+  .find ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3125rem; max-height: min(17.5rem, 42vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .find li button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--panel2); border-radius: .5rem; padding: .5rem .75rem; font-weight: 700; }
+  @media (hover: hover) { .find li button:hover { border-color: var(--gold); } }
+  @media (max-width: 760px), (max-height: 500px) {
+    .board { grid-template-columns: 1fr; gap: .5rem; } .board .grid { width: 100%; } .side { padding-top: .5rem; } .shut { display: block; }
+    .find:not(:empty) { position: fixed; z-index: 5; inset: .5rem .5rem auto; max-width: 34rem; margin: 0 auto; padding: .75rem; border: 2px solid var(--gold); border-radius: .875rem; background: #1c110a; box-shadow: 0 0 0 100vmax rgba(0,0,0,.6); } .find .for { padding: 0 3rem; min-height: 2.75rem; }
+  }
+  .hunt { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; max-width: 35rem; margin: 1rem auto; }
+  .spot { min-height: 6.5rem; border: 2px solid var(--line); border-radius: .875rem; background: linear-gradient(#35552b, #1d3319); font: 400 1.15rem/1.1 var(--display); padding: .625rem; }
+  @media (hover: hover) { .spot:hover:not(:disabled) { border-color: var(--gold); } } .spot.dug { background: #3a2515; } .spot svg { width: 2.625rem; height: 2.625rem; display: block; margin: 0 auto .25rem; }
+  .clues { display: grid; gap: .5rem; margin: .875rem 0; padding: 0; list-style: none; counter-reset: c; } .clues li { background: var(--paper); color: var(--paper-ink); border-radius: .3125rem .5rem .25rem .5625rem; padding: .5625rem .875rem; font-weight: 700; animation: rise .25s; }
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.625rem, 1fr)); gap: .75rem; }
+  .mash { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; } .mash button { height: 14.375rem; border-radius: .875rem; border: 3px solid var(--c); background: linear-gradient(#150c06, #150c06) no-repeat, #150c06; position: relative; overflow: hidden; font: 400 1.5rem/1.1 var(--display); touch-action: none; }
+  .mash i { position: absolute; inset: auto 0 0 0; height: 0; background: linear-gradient(#ffdf7a, #e4551a); } .mash span { position: relative; text-shadow: 0 2px .375rem #000; }
+  @media (max-height: 500px) and (min-width: 621px) {
+    .plate { display: flex; align-items: center; gap: .75rem; padding: .25rem .75rem; } .plate .pts { font-size: 1.3rem; } .plate .bag { margin: 0; min-height: 0; }
+    .hero { padding: .5rem 0; } h1 { font-size: 2.75rem; } .panel { padding: .875rem 1rem; } .setup { grid-template-columns: 1fr 1fr; } .seasons { grid-template-columns: repeat(10, 1fr); } .season { font-size: .7rem; } .season img { width: 100%; height: 2.5rem; }
+    .shot { max-height: 55vh; } .shot.face { width: 8rem; } .puzzle { width: min(100%, 105vh); }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: .625rem .625rem .75rem; }
+    #bar { flex-wrap: wrap; gap: .5rem; margin-bottom: .625rem; } #bar .tools { order: -1; width: 100%; justify-content: flex-end; } .rnd { display: block; margin-right: auto; }
+    .tools button { width: 2.75rem; height: 2.5rem; } #menuTools { right: .625rem; top: .625rem; }
+    .plate { padding: .375rem .625rem; border-left-width: .375rem; } .plate .pts { font-size: 1.4rem; } .plate .bag { min-height: 0; } .plate .bag svg { width: 1.125rem; height: 1.125rem; }
+    .panel { padding: 1rem .875rem; } .shot { max-height: 32vh; border-width: .3125rem; } .shot.face { width: 8.5rem; }
+    .paper { padding: .75rem .875rem; font-size: 1.08rem; } .opt { min-height: 3.25rem; padding: .5rem .625rem; } .opt img { width: 3rem; height: 3rem; }
+    .foot { min-height: 0; } .foot .btn, .seg button { min-height: 2.75rem; } .crew { grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); gap: .5rem; } .crew.tight .cw { width: 5.4rem; }
+    .vote { min-width: 5.2rem; font-size: 1.1rem; padding: .875rem .625rem; } .urn { min-height: 3.5rem; } .sortface { width: 10rem; } .tribes { gap: .5rem; } .tribes button { font-size: 1.15rem; padding: .25rem; }
+    .seasons { grid-template-columns: repeat(4, 1fr); gap: .375rem; } .season img { width: 100%; height: 3.25rem; }
+    .grid { grid-template-columns: .9fr repeat(3, 1fr); gap: .375rem; } .cell { font-size: .75rem; } .hunt { gap: .5rem; } .spot { min-height: 5.75rem; font-size: 1rem; padding: .375rem; } .season { padding: .25rem .125rem .375rem; font-size: .75rem; } .mash button { height: 12rem; }
+  }
+  @media (max-width: 620px) { .cards { gap: .375rem; } .cw { font-size: .84rem; } .names { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-scene="camp">
+<div id="sky"></div>
+<div id="land" aria-hidden="true">
+  <svg class="palms l" viewBox="0 0 480 760"><defs><g id="palm"><path d="M-9 0C-2-130 8-260 44-372l12 4C30-250 18-130 14 0z"/><path d="M50-372c-60-58-130-50-172 6 60-24 112-22 172-6zM50-372c-34-76-96-100-160-78 66 10 116 36 160 78zM50-372c12-74 70-114 140-98-64 16-106 46-140 98zM50-372c66-36 134-16 160 44-52-34-98-48-160-44zM50-372c44-4 90 40 88 104-20-52-46-82-88-104zM50-372c-46 10-86 60-76 122 14-54 38-90 76-122z"/></g></defs><use href="#palm" transform="translate(110 760) scale(1.35)"/><use href="#palm" transform="translate(300 780) scale(-.95 .95)"/></svg>
+  <svg class="palms r" viewBox="0 0 480 760"><use href="#palm" transform="translate(370 760) scale(-1.45 1.45)"/><use href="#palm" transform="translate(200 785) scale(.9)"/></svg>
+  <svg class="ground" viewBox="0 0 1600 94" preserveAspectRatio="none"><path d="M0 40c200-46 420-30 640-8s520 20 960-26v94H0z"/></svg>
+</div>
+<div class="torch l"><i></i></div><div class="torch r"><i></i></div>
+<div class="wrap">
+  <div class="tools" id="menuTools"></div>
+  <div id="bar" hidden></div>
+  <main id="stage"></main>
+  <footer>
+    <div class="links"><a href="https://discord.gg/bkk4nVXcjm" target="_blank" rel="noopener"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a><span class="ldot" aria-hidden="true">&#9670;</span><a href="https://github.com/ChakraaThePanda/HTML-Projects/tree/main/games/Survivor-Trivia" target="_blank" rel="noopener"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><span class="ldot" aria-hidden="true">&#9670;</span><a href="https://chakraathepanda.github.io/HTML-Projects/" target="_blank" rel="noopener">All Projects</a></div>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script>
+'use strict';
+/* ============================== helpers ============================== */
+const $ = id => document.getElementById(id);
+const stage = $('stage'), bar = $('bar');
+function h(tag, props, ...kids) {
+  const [t, ...cls] = tag.split('.'), el = document.createElement(t || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'style') el.style.cssText = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(Infinity).filter(x => x != null && x !== false));
+  return el;
+}
+const svg = (html, vb = '0 0 24 24') => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="${vb}" fill="currentColor" aria-hidden="true">${html}</svg>`; return t.content.firstChild; };
+const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = rnd(i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('outquiz-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('outquiz-' + k, JSON.stringify(v)); } catch {} } };
+
+/* A run token: leaving a game bumps it, and anything still waiting simply never resumes. */
+let run = 0;
+const never = new Promise(() => {});
+const sleep = ms => { const r = run; return new Promise(ok => setTimeout(() => r === run && ok(), ms)); };
+const press = (...btns) => new Promise(ok => btns.forEach((b, i) => b.addEventListener('click', () => ok(i), { once: true })));
+
+/* ============================== data ============================== */
+const C = DATA.cast, SE = DATA.seasons, ALL = Object.keys(SE).map(Number);
+for (const [k, c] of Object.entries(C)) c.k = k;
+const CAST = Object.values(C), bySeason = {};
+for (const c of CAST) (bySeason[c.s] ||= []).push(c);
+const playedBy = {};
+for (const c of CAST) (playedBy[c.pid] ||= []).push(c.s);
+const sName = s => +s > 40 ? `Survivor ${s}` : SE[s].n;
+const sFull = s => /^Season/.test(SE[s].n) ? `Survivor ${s}` : `Season ${s}: ${SE[s].n}`; // the line under a question
+const face = k => `images/cast/${k}.webp`, scene = f => `images/scenes/${f}.webp`, logo = s => `images/logos/${s}.webp`;
+const idols = new Set(DATA.idol), immune = new Set(DATA.immWinners);
+const starters = s => SE[s].tr.filter(t => bySeason[s].some(c => c.t === t[0]) && t[2] === 'O');
+// "Name 5, Name 2": who got how many votes
+const tally = ks => { const m = {}; for (const k of ks) m[k] = (m[k] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+const spell = t => t.map(([k, n]) => `${C[k].n} ${n}`).join(', ');
+const finalTally = s => { const t = tally(DATA.jury.filter(j => j[0] === s).map(j => j[2])); return [...t, ...bySeason[s].filter(c => (c.fin || c.w) && !t.some(x => x[0] === c.k)).map(c => [c.k, 0])]; };
+const counts = (n, top) => [n, ...sample(Array.from({ length: top + 1 }, (_, i) => i).filter(i => i !== n && Math.abs(i - n) < 5), 3)].map(x => ({ t: String(x) }));
+const inkOn = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return r * .3 + g * .59 + b * .11 > 140 ? '#1d0d04' : '#fff'; };
+
+/* ============================== settings ============================== */
+const saved = store.get('setup', {});
+const opt = {
+  names: saved.names || ['', ''], seasons: (saved.seasons || ALL).filter(s => SE[s]), diff: saved.diff || 'mixed',
+  rounds: saved.rounds || 6, timer: saved.timer ?? false, music: saved.music ?? true, sfx: saved.sfx ?? true,
+};
+if (!opt.seasons.length) opt.seasons = [...ALL];
+const saveOpt = () => store.set('setup', opt);
+
+/* ============================== freshness: never repeat until the pool runs dry ============================== */
+const seen = new Set(store.get('seen', []));
+const markSeen = id => { seen.add(id); store.set('seen', [...seen]); };
+function fresh(prefix, keys) {
+  let left = keys.filter(k => !seen.has(prefix + k));
+  if (!left.length) { keys.forEach(k => seen.delete(prefix + k)); left = keys; }
+  const k = pick(left); markSeen(prefix + k); return k;
+}
+
+/* ============================== question pool ============================== */
+const person = c => ({ k: c.k, t: c.f, img: face(c.k) });
+const others = (c, n, ok = () => true) => sample(bySeason[c.s].filter(x => x !== c && x.f !== c.f && ok(x)), n);
+// a line that names a castaway wasn't said by them, so they are never offered as an answer to it
+const NICK = { Maralyn: 'Mad Dog', Greg: 'Craig', Teresa: 'T-Bird', John: 'Johnny', Julie: 'Jules', Coach: 'Dragon Slayer', Tom: 'Tommy', Lillian: 'Lily', 'Kim J.': 'Mom Cat' };
+const words = s => s.match(/\p{Lu}\p{L}*/gu) || [];
+const unnamed = text => { const said = words(text); return c => !words(`${c.n} ${c.f} ${NICK[c.n] || ''}`).some(w => said.some(x => x === w || (x.length > 2 && w.startsWith(x)))); };
+const seasonOpts = (s, ban = []) => [s, ...sample(opt.seasons.filter(x => x !== s && !ban.includes(x)).concat(opt.seasons.length < 4 ? ALL.filter(x => !opt.seasons.includes(x) && x !== s && !ban.includes(x)) : []), 3)].map(x => ({ t: sName(x), img: logo(x) }));
+const fame = c => c.w || c.fin ? 1 : c.o > bySeason[c.s].length * .55 ? 2 : 3;
+let pool = [], poolKey = '';
+function buildPool() {
+  const key = opt.seasons.join(); if (key === poolKey) return; poolKey = key; pool = [];
+  const on = new Set(opt.seasons), add = (type, id, lv, make) => pool.push({ type, id: type + id, lv, make });
+  const people = CAST.filter(c => on.has(c.s)), inS = a => a.filter(x => on.has(x[0]));
+  // answer is always the first option; the screen shuffles them
+  inS(DATA.quotes).forEach(([s, ep, ty, k, vs, text]) => {
+    const c = C[k], free = unnamed(text), out = c.e < ep, jury = ty === 'f' && out, finale = ep === Math.max(...bySeason[s].map(x => x.e));
+    // the wrong answers are in the same spot as the speaker: still playing, already out, or on the jury
+    const still = x => (jury ? x.j : x.e < ep === out) && x.k !== vs && free(x), d = others(c, 3, still); if (d.length < 3) return;
+    const q = ty === 'v' ? (vs ? `Who said this while voting for ${C[vs].f}?` : 'Who said this in the voting booth?') : jury ? 'Who said this while casting a jury vote?' : ty === 'f' ? (finale ? 'Who said this during the finale?' : 'Whose final words were these?') : 'Which castaway said this?';
+    add('Who Said It', s + '.' + ep + text.slice(0, 22), ty === 'c' && c.o < 5 ? 3 : 2, () => ({ q, sub: sFull(s), quote: text, opts: [c, ...others(c, 3, still)].map(person), note: `${c.f}, ${sName(s)}` }));
+  });
+  inS(DATA.titles).forEach(([s, t, k]) => add('Who Said It', 'T' + t, 2, () => ({ q: 'Whose line became this episode\'s title?', sub: sFull(s), quote: t, opts: [C[k], ...others(C[k], 3, unnamed(t))].map(person), note: `${C[k].f} gave the episode its name` })));
+  people.forEach(c => {
+    const s = c.s, crew = bySeason[s], lv = fame(c);
+    add('Name That Castaway', c.k, lv, () => ({ q: 'Who is this castaway?', sub: sFull(s), face: face(c.k), opts: [c, ...others(c, 3)].map(x => ({ t: x.f })) }));
+    add('Pick The Face', c.k, lv, () => ({ q: `Which one is ${c.f}?`, sub: sFull(s), faces: true, opts: [c, ...others(c, 3)].map(x => ({ img: face(x.k), after: x.f })) }));
+    if (opt.seasons.length > 1) add('Where Did They Play', c.k, Math.max(1, lv - 1), () => ({ q: `In which of these seasons did ${c.f} play?`, face: face(c.k), opts: seasonOpts(s, playedBy[c.pid]) }));
+    const tr = starters(s);
+    if (tr.some(t => t[0] === c.t)) {
+      add('Tribe Lines', c.k, lv, () => ({ q: `Which tribe did ${c.f} start on?`, sub: sFull(s), face: face(c.k), opts: [c.t, ...tr.map(t => t[0]).filter(t => t !== c.t)].map(t => ({ t })) }));
+      const mates = crew.filter(x => x.t !== c.t && tr.some(t => t[0] === x.t)), t2 = pick(mates).t;
+      if (mates.filter(x => x.t === t2).length > 2) add('Odd One Out', c.k, 2, () => ({ q: 'Three of these four started on the same tribe. Who is the odd one out?', sub: sFull(s), opts: [c, ...sample(mates.filter(x => x.t === t2), 3)].map(person), note: `${c.f} started on ${c.t}, the others on ${t2}` }));
+    }
+    const next = crew.find(x => x.o === c.o + 1);
+    if (next && !next.fin && c.o > 1) add('Boot Order', c.k, 3, () => ({ q: `Who was the next to leave the game after ${c.f}?`, sub: sFull(s), opts: [next, ...others(next, 3, x => x !== c && Math.abs(x.o - next.o) < 7)].map(person) }));
+    const sooner = crew.filter(x => x.o < c.o - 1 && x.d < c.d);
+    if (c.o > 5 && sooner.length > 2) add('Last One Standing', c.k, c.o > 11 ? 1 : 2, () => ({ q: 'Who lasted the longest in the game?', sub: sFull(s), opts: [c, ...sample(sooner, 3)].map(person), note: `${c.f}: ${c.w ? 'Sole Survivor' : 'left on day ' + c.d}` }));
+    if (c.oc) add('Day Jobs', c.k, 2, () => ({ q: 'Which castaway had this day job?', sub: sFull(s), quote: c.oc, plain: true, opts: [c, ...others(c, 3, x => x.oc && x.oc !== c.oc)].map(person) }));
+    if (c.bye) add('Parting Shots', c.k, 3, () => ({ q: 'Who left Tribal Council with these words?', sub: sFull(s), quote: c.bye, opts: [c, ...others(c, 3, x => !x.w && unnamed(c.bye)(x))].map(person) }));
+  });
+  opt.seasons.forEach(s => {
+    const crew = bySeason[s], win = crew.find(c => c.w), first = crew.find(c => c.o === 1), fin = crew.filter(c => c.fin && !c.w), S = SE[s], n = sName(s), ft = finalTally(s), jurors = DATA.jury.filter(j => j[0] === s);
+    add('Sole Survivor', s, 1, () => ({ q: `Who won ${n}?`, img: logo(s), opts: [win, ...sample(crew.filter(c => c !== win && c.o > crew.length - 8), 3)].map(person), note: `Final vote: ${spell(ft)}` }));
+    add('First Boot', s, 2, () => ({ q: `Who was the first to leave ${n}?`, img: logo(s), opts: [first, ...others(first, 3, c => c.o < 8 && c.d !== first.d)].map(person) }));
+    if (fin.length) add('Runner-Up', s, 2, () => { const f = pick(fin); return { q: `Who lost to ${win.f} at the Final Tribal Council?`, sub: sFull(s), opts: [f, ...sample(crew.filter(c => !c.w && !c.fin && c.o > crew.length - 9), 3)].map(person), note: `Final vote: ${spell(ft)}` }; });
+    const vs = [...new Set(ALL.map(x => SE[x].v))].filter(v => v !== S.v && v.split('-').length === S.v.split('-').length);
+    if (vs.length > 2) add('Final Vote', s, 3, () => ({ q: `What was the final jury vote in ${n}?`, img: logo(s), opts: [S.v, ...sample(vs, 3)].map(t => ({ t })), note: spell(ft) }));
+    ft.forEach(([k, v]) => {
+      add('Final Vote', 'N' + k, 2, () => ({ q: `How many jury votes did ${C[k].f} get in ${n}?`, face: face(k), opts: counts(v, jurors.length), note: spell(ft) }));
+      if (ft.length > 2 && ft.filter(x => x[1] === v).length === 1) add('Final Vote', 'W' + k, 2, () => ({ q: `Which finalist got exactly ${v} jury vote${v === 1 ? '' : 's'}?`, sub: sFull(s), opts: [k, ...ft.map(x => x[0]).filter(x => x !== k)].map(x => person(C[x])), note: spell(ft) }));
+      const yes = jurors.filter(j => j[2] === k), no = jurors.filter(j => j[2] !== k);
+      if (yes.length && no.length > 2) yes.forEach(j => add('Jury Duty', 'V' + j[1], 3, () => ({ q: yes.length === 1 ? `Who was the only juror to vote for ${C[k].f}?` : `${C[k].f} got ${v} jury votes. Which of these jurors was one of them?`, sub: sFull(s), opts: [j, ...sample(no, 3)].map(x => person(C[x[1]])), note: `Voted for ${C[k].n}: ${yes.map(x => C[x[1]].n).join(', ')}` })));
+    });
+    const m = S.tr.find(t => t[2] === 'M' && !S.tr.some(x => x !== t && x[0] === t[0])), ms = ALL.filter(x => x !== s && on.has(x)).map(x => SE[x].tr.find(t => t[2] === 'M')?.[0]).filter(t => t && t !== m?.[0]);
+    if (m && ms.length > 2) add('Merge Feast', s, 2, () => ({ q: `What was the merged tribe called in ${n}?`, img: logo(s), opts: [m[0], ...sample(ms, 3)].map(t => ({ t })) }));
+    if (opt.seasons.length > 3) starters(s).forEach(t => /^(Heroes|Villains|David|Goliath)$/.test(t[0]) || add('Tribe Lines', 'S' + s + t[0], 1, () => ({ q: `Which season featured the ${t[0]} tribe?`, opts: seasonOpts(s, ALL.filter(x => SE[x].tr.some(y => y[0] === t[0]))) })));
+    const locs = [...new Set(ALL.map(x => SE[x].loc))].filter(l => l !== S.loc);
+    if (S.loc !== 'Fiji' && !n.includes(S.loc) && !S.loc.includes(n)) add('On Location', s, 2, () => ({ q: `Where was ${n} filmed?`, img: logo(s), opts: [S.loc, ...sample(locs, 3)].map(t => ({ t })) }));
+  });
+  if (opt.seasons.length > 1) {
+    inS(DATA.scenes.map(([f, s]) => [s, f])).forEach(([s, f]) => add('Name That Season', f, 2, () => ({ q: 'Which season is this from?', img: scene(f), opts: seasonOpts(s) })));
+    inS(DATA.cimg.map(([f, s, , also]) => [s, f, also])).forEach(([s, f, also]) => add('Name That Season', f, 2, () => ({ q: 'Which season featured this challenge?', img: scene(f), opts: seasonOpts(s, also) })));
+    inS(DATA.eps).forEach(([s, e, t]) => add('Episode Titles', s + '.' + e, s === 50 ? 3 : 2, () => ({ q: 'Which season had an episode with this title?', quote: t, plain: true, opts: seasonOpts(s) })));
+    inS(DATA.ch).forEach(([s, , n, d, also]) => add('Challenge Recall', 'S' + s + n, 3, () => ({ q: 'Which season featured this challenge?', quote: d, plain: true, opts: seasonOpts(s, also), note: `"${n}", ${sName(s)}` })));
+  }
+  const chn = DATA.ch.map(c => c[2]);
+  inS(DATA.cimg.map(([f, s, n]) => [s, f, n])).forEach(([s, f, n]) => n && add('Challenge Recall', f, 3, () => ({ q: 'What was this challenge called?', sub: sFull(s), img: scene(f), opts: [n, ...sample(chn.filter(x => x !== n), 3)].map(t => ({ t })) })));
+  inS(DATA.councils).forEach(([s, e, day, tribe, out, votes]) => {
+    const at = votes.map(v => C[v[0]]), n = sName(s), where = `the ${tribe} Tribal Council on day ${day}`, tl = tally(votes.map(v => v[1])), note = `The votes: ${spell(tl)}`, vote = tl.map(x => x[1]).join('-');
+    const near = [...new Set(DATA.councils.filter(c => Math.abs(c[5].length - votes.length) < 2).map(c => tally(c[5].map(v => v[1])).map(x => x[1]).join('-')))].filter(v => v !== vote);
+    if (near.length > 2) add('Read The Votes', 'T' + out, 3, () => ({ q: `What was the vote when ${C[out].f} went home on day ${day}?`, sub: sFull(s), face: face(out), opts: [vote, ...sample(near, 3)].map(t => ({ t })), note }));
+    add('Read The Votes', 'N' + out, 3, () => ({ q: `How many votes did ${C[out].f} get when they were voted out on day ${day}?`, sub: `${sFull(s)}, ${votes.length} votes cast`, face: face(out), opts: counts(tl[0][1], votes.length), note }));
+    if (tl.length > 1 && at.length > 4 && tl.filter(x => x[1] === tl[1][1]).length === 1) { const k = tl[1][0], v = tl[1][1], safe = at.filter(c => c.k !== k && c.k !== out && !tl.some(x => x[0] === c.k)); if (safe.length > 1) add('Read The Votes', 'R' + out, 3, () => ({ q: `Who else got ${v} vote${v === 1 ? '' : 's'} the night ${C[out].f} went home?`, sub: `${sFull(s)}, day ${day}`, opts: [C[k], ...sample(safe, 3)].map(person), note })); }
+    // the boot is always an option, and is the right answer only as often as someone voted elsewhere
+    const stray = votes.filter(v => v[1] !== out), along = votes.filter(v => v[1] === out);
+    [...stray, ...along.slice(0, stray.length)].forEach(([a, b]) => { const w = at.filter(c => c.k !== b && c.k !== a && c.k !== out), fill = b === out || a === out ? [] : [C[out]]; if (w.length + fill.length > 2) add('Read The Votes', s + '.' + day + tribe + a, 3, () => ({ q: `${C[out].f} went home at ${where}. Who did ${C[a].f} vote for?`, sub: sFull(s), opts: [C[b], ...fill, ...sample(w, 3 - fill.length)].map(person), note })); });
+    const against = stray.filter(v => v[0] !== out);
+    if (along.length > 2) against.forEach(([a]) => add('Read The Votes', 'D' + a + out, 3, () => ({ q: `Which of these players did NOT vote for ${C[out].f} the night they went home?`, sub: `${sFull(s)}, day ${day}`, opts: [a, ...sample(along, 3).map(v => v[0])].map(k => person(C[k])), note })));
+    if (against.length > 2) along.forEach(([a]) => add('Read The Votes', 'F' + a + out, 3, () => ({ q: `Which of these players voted to send ${C[out].f} home?`, sub: `${sFull(s)}, day ${day}`, opts: [a, ...sample(against, 3).map(v => v[0])].map(k => person(C[k])), note })));
+    if (at.length > 4 && bySeason[s].filter(c => c.d === day).length === 1) add('Read The Votes', 'O' + s + '.' + day + tribe, 2, () => ({ q: `Who was voted out at ${where}?`, sub: sFull(s), opts: [C[out], ...sample(at.filter(c => c.k !== out), 3)].map(person), note }));
+  });
+  inS(DATA.jury).forEach(([s, j, f]) => { const fs = bySeason[s].filter(c => c.fin || c.w); add('Jury Duty', j, 2, () => ({ q: `Who did ${C[j].f} vote for to win?`, sub: sFull(s), face: face(j), opts: [C[f], ...fs.filter(c => c.k !== f)].map(person) })); });
+  inS(DATA.imm).forEach(([s, n, k]) => add('Immunity Run', s + '.' + n, n < 5 ? 2 : 3, () => ({ q: `Who won individual immunity with ${n} players left?`, sub: sFull(s), opts: [C[k], ...sample(bySeason[s].filter(c => c.k !== k && c.o > bySeason[s].length - n), 3)].map(person) })));
+  DATA.idol.map(k => C[k]).filter(c => on.has(c.s)).forEach(c => { if (others(c, 3, x => !idols.has(x.k)).length > 2) add('Idol Hands', c.k, fame(c) === 1 ? 1 : 2, () => ({ q: 'Which of these castaways found a hidden immunity idol?', sub: sFull(c.s), opts: [c, ...others(c, 3, x => !idols.has(x.k))].map(person) })); });
+  // who: castaways each answer names; about: castaways the question names
+  const faces = ks => ks && ks.map(face);
+  inS(DATA.trivia).forEach(([s, lv, q, o, who, about]) => add('Island Trivia', s + q.slice(0, 40), lv, () => ({ q, sub: sFull(s), face: faces(about), opts: o.map((t, i) => ({ t, img: who && faces(who[i]) })) })));
+  inS(DATA.tf).forEach(([s, lv, q, yes, note, about]) => add('Fact Or Fib', s + q.slice(0, 40), lv, () => ({ q, sub: `${sFull(s)}. True or false?`, note, face: faces(about), opts: yes ? [{ t: 'True' }, { t: 'False' }] : [{ t: 'False' }, { t: 'True' }] })));
+}
+const WEIGHT = { 'Island Trivia': 6, 'Who Said It': 6, 'Name That Season': 4, 'Read The Votes': 3, 'Fact Or Fib': 2.5, 'Final Vote': 2.5, 'Jury Duty': 2, 'Name That Castaway': 2, 'Pick The Face': 1.5, 'Challenge Recall': 1.5 };
+const LEVELS = { casual: [.75, .25, 0], mixed: [.35, .42, .23], superfan: [0, .4, .6] };
+let lastTypes = [];
+function drawQuestion() {
+  buildPool();
+  let r = Math.random(), lv = 1; for (const p of LEVELS[opt.diff]) { if (r < p) break; r -= p; lv++; } lv = Math.min(lv, 3);
+  let left = pool.filter(p => !seen.has(p.id));
+  if (!left.length) { pool.forEach(p => seen.delete(p.id)); left = pool; }
+  const off = p => Math.abs(p.lv - lv), near = Math.min(...left.map(off)); left = left.filter(p => off(p) === near); // nearest level with something new
+  let types = [...new Set(left.map(p => p.type))]; const varied = types.filter(t => !lastTypes.includes(t)); if (varied.length) types = varied;
+  let w = Math.random() * types.reduce((a, t) => a + (WEIGHT[t] || 1), 0);
+  const type = types.find(t => (w -= WEIGHT[t] || 1) < 0) || types[0];
+  lastTypes = [type, ...lastTypes].slice(0, 4);
+  const e = pick(left.filter(p => p.type === type)); markSeen(e.id);
+  const q = e.make(), right = q.opts[0];
+  return { ...q, type, lv, pts: q.opts.length < 3 ? 75 : 50 + lv * 50, opts: type === 'Fact Or Fib' ? [...q.opts].sort((a, b) => b.t.localeCompare(a.t)) : shuffle(q.opts), right };
+}
+
+/* ============================== sound: recorded music, synthesised effects ============================== */
+const MUSIC = { camp: ['artifact', 'rite-of-passage'], challenge: ['trouble-with-tribals', 'tafi-maradi'], tribal: ['chanter', 'ritual'] };
+const snd = (() => {
+  const lists = {}, at = {}; // one playlist per mood; each track remembers where it left off
+  for (const m in MUSIC) { at[m] = 0; lists[m] = shuffle(MUSIC[m]).map(f => { const a = new Audio(); a.preload = 'none'; a.src = `music/${f}.m4a`; a.onended = () => { at[m] = (at[m] + 1) % lists[m].length; level(); }; return a; }); }
+  let ac, fx, noise, mood = 'camp', cur = null, fading = 0;
+  function level() { // fade the old track out and the right one in
+    if (!ac) return;
+    const want = opt.music ? lists[mood][at[mood]] : null, old = cur; cur = want;
+    clearInterval(fading); let step = 0; Object.values(lists).flat().forEach(a => { if (a !== want && a !== old) a.pause(); });
+    if (want && want.paused) { if (want !== old) want.volume = 0; want.play().catch(() => {}); }
+    fading = setInterval(() => {
+      const last = ++step > 13; // count steps: iPhones ignore volume changes, so volume can't say when to stop
+      if (old && old !== want) { old.volume = Math.max(0, old.volume - .04); if (last) old.pause(); }
+      if (want) want.volume = Math.min(.5, want.volume + .04);
+      if (last) clearInterval(fading);
+    }, 60);
+  }
+  function init() { // runs on every click until the browser lets sound through
+    if (ac) { if (ac.state !== 'running') ac.resume(); if (cur?.paused) level(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ac = new AC(); fx = ac.createGain(); fx.gain.value = opt.sfx ? .8 : 0; const out = ac.createDynamicsCompressor(); fx.connect(out).connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    level();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cur?.pause(); else level(); });
+  const env = (t, a, d, v) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); g.connect(fx); return g; };
+  function osc(type, f0, f1, t, a, d, v) { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + d); o.connect(env(t, a, d, v)); o.start(t); o.stop(t + a + d + .05); }
+  function hiss(t, d, v, type, f) { const s = ac.createBufferSource(), b = ac.createBiquadFilter(); s.buffer = noise; s.loop = true; b.type = type; b.frequency.value = f; s.connect(b).connect(env(t, .004, d, v)); s.start(t, Math.random()); s.stop(t + d + .1); }
+  const drum = (t, f, v) => { osc('sine', f * 1.9, f, t, .003, .32, v); hiss(t, .05, v * .3, 'lowpass', 900); };
+  const mar = (t, f, v) => { osc('sine', f, f, t, .003, .5, v); osc('sine', f * 3.93, f * 3.93, t, .002, .12, v * .35); };
+  const play = f => (...a) => { if (ac && opt.sfx) f(ac.currentTime + .01, ...a); };
+  return {
+    init, mood(m) { mood = m; document.body.dataset.scene = m; level(); },
+    sync() { if (!ac) return; level(); fx.gain.setTargetAtTime(opt.sfx ? .8 : 0, ac.currentTime, .05); },
+    good: play(t => [329.63, 440, 659.25].forEach((f, i) => mar(t + i * .09, f, .4))),
+    bad: play(t => { osc('sawtooth', 170, 80, t, .01, .45, .2); drum(t, 55, .6); }),
+    tap: play(t => drum(t, 190, .25)),
+    snuff: play(t => { hiss(t, .9, .4, 'highpass', 2200); hiss(t, .15, .5, 'lowpass', 600); }),
+    vote: play(t => { hiss(t, .12, .3, 'bandpass', 3200); drum(t + .12, 62, .9); }),
+    gong: play(t => [98, 147, 233, 311].forEach((f, i) => osc('sine', f, f * .99, t, .005, 2.4 - i * .4, .3 / (i + 1)))),
+    win: play(t => { [0, .15, .3, .45, .6, .7, .8].forEach((d, i) => drum(t + d, 90 + i * 12, .6)); [440, 523.25, 659.25, 880].forEach((f, i) => mar(t + .8 + i * .12, f, .5)); }),
+  };
+})();
+for (const e of ['click', 'keydown']) document.addEventListener(e, snd.init, true);
+
+/* ============================== icons ============================== */
+const ICON = {
+  music: '<path d="M9 3v11.2A3.5 3.5 0 1 0 11 17V7h7V3z"/>', sfx: '<path d="M4 9v6h4l5 5V4L8 9zm12-1v8a4.5 4.5 0 0 0 0-8z"/>', quit: '<path d="M5 3h9v4h-2V5H7v14h5v-2h2v4H5zm11 5 5 4-5 4v-3h-6v-2h6z"/>',
+};
+const ITEMS = {
+  idol: { name: 'Hidden Immunity Idol', use: 'Survive a wrong answer and guess again', ic: '<path fill="#ffc64d" d="M7 2h10l2 5-2 8 1 7H6l1-7-2-8z"/><path fill="#2b1a0c" d="M8 7h3v2H8zm5 0h3v2h-3zm-2 3h2v2h-2zm-3 3h8v2H8z"/>' },
+  kip: { name: 'Knowledge Is Power', use: 'Remove two wrong answers from a question', ic: '<path fill="#8fd3e8" d="M2 12c5-8 15-8 20 0-5 8-15 8-20 0z"/><circle cx="12" cy="12" r="4" fill="#17303a"/>' },
+  extra: { name: 'Extra Vote', use: 'Double your points for a turn', ic: '<path fill="#ecd9ae" d="M3 5h12v12H3z"/><path fill="#fff4d4" d="M9 8h12v12H9z"/><path fill="none" stroke="#2b1a0c" stroke-width="2" d="m11 14 3 3 5-6"/>' },
+  steal: { name: 'Steal A Vote', use: 'Take 150 points from the other side', ic: '<path fill="#ef5a3c" d="M6 21v-7L3 9l2-1 3 3V3h2v7h1V2h2v8h1V3h2v8h1V6h2v10l-3 5z"/>' },
+};
+const torchIcon = () => svg('<path class="fire" fill="#ff9a2f" d="M12 0c1 5 6 7 6 12a6 6 0 0 1-12 0c0-4 5-6 6-12z"/><path fill="#8a5a2d" d="M8 16h8l-2 16h-4z"/>', '0 0 24 32');
+
+/* ============================== shared screens ============================== */
+let G = null; // current game
+const me = () => G.players[G.turn], foe = () => G.jeff || G.players[1 - G.turn];
+const show = (...kids) => { stage.replaceChildren(...kids.filter(Boolean)); scrollTo({ top: 0 }); };
+const btn = (label, cls = '', fn) => h('button.btn' + cls, { type: 'button', onclick: fn }, label);
+const cwCard = (c, tag = 'button') => h(tag + '.cw', tag === 'button' ? { type: 'button' } : null, h('img', { src: face(c.k), alt: '' }), c.n);
+function toolButtons(quit) {
+  const b = (ic, label, key) => { const el = h('button', { type: 'button', title: label, 'aria-label': label, 'aria-pressed': String(opt[key]), onclick() { opt[key] = !opt[key]; el.classList.toggle('off', !opt[key]); el.setAttribute('aria-pressed', opt[key]); saveOpt(); snd.sync(); } }, svg(ICON[ic])); el.classList.toggle('off', !opt[key]); return el; };
+  return [b('music', 'Music', 'music'), b('sfx', 'Sound Effects', 'sfx'), quit && h('button', { type: 'button', title: 'Leave Game', 'aria-label': 'Leave Game', onclick: leave }, svg(ICON.quit))].filter(Boolean);
+}
+let leaving = 0;
+function leave(e) { // a second click confirms
+  if (leaving) { clearTimeout(leaving); leaving = 0; return home(); }
+  const b = e.currentTarget; b.replaceChildren('Leave?'); b.classList.add('sure');
+  leaving = setTimeout(() => { leaving = 0; b.replaceChildren(svg(ICON.quit)); b.classList.remove('sure'); }, 3000);
+}
+function drawBar() {
+  clearTimeout(leaving); leaving = 0;
+  $('menuTools').replaceChildren(...(G ? [] : toolButtons(false))); bar.hidden = !G; if (!G) return;
+  const sides = G.jeff ? [G.players[0], G.jeff] : G.players;
+  bar.replaceChildren(...sides.map(p => h('div.plate' + (p === me() && !G.both ? '.on' : ''), { style: `--c:${p.color}` }, h('b', null, p.name), h('div.pts', null, p.score.toLocaleString('en')), p.items && G.mode !== 'practice' && h('div.bag', null, p.items.map(i => { const s = svg(ITEMS[i].ic); s.append(document.createElementNS('http://www.w3.org/2000/svg', 'title')); s.lastChild.textContent = ITEMS[i].name; return s; })))), h('div.tools', null, G.round > 0 && h('span.rnd', null, `Round ${G.round} of ${opt.rounds}`), toolButtons(true)));
+}
+const award = (p, n) => { p.score = Math.max(0, p.score + Math.round(n)); drawBar(); };
+const useItem = i => { me().items.splice(me().items.indexOf(i), 1); drawBar(); };
+const go = async (label = 'Continue') => { const b = btn(label); const f = stage.querySelector('.foot') || stage.firstChild.appendChild(h('div.foot')); f.append(b); b.focus({ preventScroll: true }); if (b.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: 'end', behavior: 'smooth' }); await press(b); };
+const say = (el, ok, text) => el.replaceChildren(h('span.verdict.' + (ok ? 'ok' : 'no'), null, text));
+
+/* ask one question; resolves to true/false */
+async function ask(head) {
+  const q = drawQuestion(), foot = h('div.foot'), fuse = h('i');
+  let live = q.opts.map(o => {
+    const el = h('button.opt', { type: 'button' }, o.img && [o.img].flat().map(src => h('img', { src, alt: '', style: src.includes('logos') ? 'object-fit:contain;object-position:center' : '' })), o.t || h('span.later', null, o.after)); el.o = o; return el;
+  });
+  const all = live;
+  show(h('section.panel', null,
+    opt.timer && h('div.fuse', null, fuse),
+    h('div.row', { style: 'justify-content:space-between' }, h('span.tag', null, `${head ? head + ': ' : ''}${q.type}`), h('span.tag', null, `${q.pts} points`)),
+    q.img && h('img.shot', { src: q.img, alt: '', style: q.img.includes('logos') ? 'max-height:8.125rem;border:0;box-shadow:none' : '' }), q.face?.length > 0 && h('div.shots', null, [q.face].flat().map(src => h('img.shot.face', { src, alt: '' }))),
+    h('h2.ask', null, q.q), q.sub && h('p.mute', { style: 'margin:0 0 .875rem' }, q.sub),
+    q.quote && h('div.paper' + (q.plain ? '' : '.said'), null, q.plain ? q.quote : `\u201c${q.quote}\u201d`),
+    h('div.opts' + (q.faces ? '.faces' : ''), null, all), foot));
+  const mine = me().items || [];
+  if (mine.includes('kip') && q.opts.length === 4) foot.append(btn('Knowledge Is Power', '.alt.small', e => { useItem('kip'); e.currentTarget.remove(); snd.gong(); sample(live.filter(b => b.o !== q.right), live.length - 2).forEach(b => { b.disabled = true; b.classList.add('gone'); }); live = live.filter(b => !b.disabled); foot.querySelector('.mute')?.remove(); }));
+  if (mine.includes('idol') && q.opts.length > 2) foot.append(h('span.mute', null, 'Your idol will save you from one wrong answer.'));
+  let hit = null;
+  for (;;) {
+    const wait = [new Promise(ok => all.forEach(b => b.onclick = () => ok(b)))]; let clock;
+    if (opt.timer) { fuse.style.cssText = ''; void fuse.offsetWidth; const a = fuse.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 25000, fill: 'forwards' }); clock = a; wait.push(sleep(25000)); }
+    const b = await Promise.race(wait); clock?.pause();
+    if (b && b.o !== q.right && mine.includes('idol') && live.length > 2) { useItem('idol'); b.disabled = true; b.classList.add('wrong'); live = live.filter(x => x !== b); snd.gong(); foot.querySelector('.mute')?.remove(); foot.prepend(h('span.verdict.ok', null, 'Idol played! Guess again.')); continue; }
+    hit = b; break;
+  }
+  const ok = hit?.o === q.right; ok ? snd.good() : snd.bad();
+  all.forEach(b => { b.disabled = true; if (b.o === q.right) b.classList.add('right'); else if (b === hit) b.classList.add('wrong'); b.querySelector('.later')?.classList.remove('later'); });
+  say(foot, ok, ok ? 'Correct!' : hit ? 'Not quite.' : 'Out of time.'); if (q.note) foot.append(h('span.mute', null, q.note));
+  return { ok, pts: q.pts };
+}
+
+/* ============================== minigames: each returns {got, max} ============================== */
+const MAX = 400;
+const seasonsFor = (kind, ok = () => true) => { const a = opt.seasons.filter(ok); return +fresh(kind, a.length ? a : ALL.filter(ok)); };
+const intro = (title, text, sub) => h('div', null, h('h2', null, title), sub && h('span.tag', null, sub), h('p.mute', { style: 'margin:.25rem 0 .875rem' }, text));
+const big = () => opt.diff === 'casual' ? 0 : opt.diff === 'mixed' ? 1 : 2;
+
+async function snuff() {
+  const s = seasonsFor('snuff'), n = 5 + big(), crew = [...new Map(shuffle(bySeason[s]).map(c => [c.d, c])).values()].slice(0, n).sort((a, b) => a.o - b.o), lives = h('span.lives', null, [0, 1, 2].map(() => h('span', null, torchIcon()))), foot = h('div.foot');
+  let at = 0, miss = 0;
+  await new Promise(done => {
+    const cards = shuffle(crew).map(c => { const el = cwCard(c); el.onclick = () => {
+      if (miss > 2) return;
+      if (c === crew[at]) { at++; el.disabled = true; el.classList.add('out'); el.append(h('span.no', null, String(at))); snd.snuff(); if (at === n) done(); }
+      else { lives.children[2 - miss].classList.add('dead'); miss++; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); snd.bad(); if (miss === 3) done(); }
+    }; return el; });
+    show(h('section.panel', null, intro('Snuff The Torch', 'Pick the castaways in the order they left the game, first one out first. Three mistakes and your own torch goes out.', sFull(s)), h('div.row.mid', { style: 'margin-bottom:.75rem' }, lives), h('div.crew', null, cards), foot));
+  });
+  stage.querySelectorAll('.cw').forEach(b => b.disabled = true);
+  say(foot, at === n, at === n ? 'Perfect order!' : 'Your torch is out.');
+  if (at < n) foot.append(h('span.mute', null, 'Correct order: ' + crew.map(c => c.n).join(', ')));
+  return { got: at / n * MAX * (1 - .12 * miss), max: MAX };
+}
+
+async function sortTribes() {
+  const s = seasonsFor('sort', s => starters(s).length > 1), tr = starters(s), n = 8 + big() * 2, crew = sample(bySeason[s].filter(c => tr.some(t => t[0] === c.t)), n), foot = h('div.foot'), slot = h('div.sortface'), pips = crew.map(() => h('i')), fuse = h('i'), secs = 50 - big() * 8;
+  let i = 0, hit = 0;
+  const btns = tr.map(t => h('button', { type: 'button', style: `--t:${t[1]};--ti:${inkOn(t[1])}` }, t[0]));
+  const deal = () => slot.replaceChildren(h('img', { src: face(crew[i].k), alt: '' }), crew[i].f);
+  crew.forEach(c => { new Image().src = face(c.k); });
+  const go1 = btn('Start');
+  show(h('section.panel', null, intro('Drop Your Buffs', `Send each castaway to their starting tribe. ${secs} seconds for ${n} castaways.`, sFull(s)), h('div.fuse', null, fuse), slot, h('div.pips', null, pips), h('div.tribes', null, btns), foot)); foot.append(go1); btns.forEach(b => b.disabled = true);
+  await press(go1); go1.remove(); btns.forEach(b => b.disabled = false); deal(); const a = fuse.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: secs * 1000, fill: 'forwards' });
+  await Promise.race([sleep(secs * 1000), new Promise(done => btns.forEach((b, j) => b.onclick = () => { if (i >= crew.length) return; const ok = crew[i].t === tr[j][0]; hit += ok; pips[i].className = ok ? 'y' : 'n'; ok ? snd.tap() : snd.bad(); if (++i === crew.length) done(); else deal(); }))]);
+  a.pause(); btns.forEach(b => { b.disabled = true; b.onclick = null; });
+  say(foot, hit > n / 2, `${hit} of ${n} on the right beach`); hit > n / 2 ? snd.good() : snd.bad();
+  return { got: hit / n * MAX, max: MAX };
+}
+
+async function council() {
+  const list = DATA.councils.filter(c => opt.seasons.includes(c[0]) && c[5].length > 4), key = c => c[0] + '.' + c[2] + c[3] + c[4], id = fresh('council', list.map(key));
+  const [s, ep, day, tribe, out, votes] = list.find(c => key(c) === id), foot = h('div.foot'), urn = h('div.urn'), worth = h('span.verdict.ok');
+  // read them like Jeff would: spread the stray votes out, and always end on the name that goes home
+  const forOut = votes.filter(v => v[1] === out), stray = shuffle(votes.filter(v => v[1] !== out)), seq = []; const last = forOut.pop();
+  while (forOut.length || stray.length) { if (stray.length) seq.push(stray.pop()); if (forOut.length) seq.push(forOut.pop()); } seq.push(last);
+  let n = 0, lock = null; const value = () => Math.round((MAX - (MAX - 60) * n / (seq.length - 1)) / 10) * 10, next = btn('Read The Next Vote', '.alt');
+  const read = () => { urn.append(h('div.vote', null, C[seq[n++][1]].n)); snd.vote(); };
+  const cards = votes.map(v => cwCard(C[v[0]]));
+  const upd = () => { worth.textContent = `Worth ${value()} now`; next.disabled = n >= seq.length - 1; };
+  show(h('section.panel', null, intro('Tribal Council', 'Someone here is going home. Pick who you think it is. Read votes first if you need help, but each one lowers the reward.', `${sFull(s)}, day ${day}, ${tribe}`), h('div.crew.tight', null, cards), urn, foot));
+  foot.append(worth, next); upd(); next.onclick = () => { read(); upd(); };
+  await new Promise(done => cards.forEach((el, i) => el.onclick = () => { lock = i; done(); }));
+  const val = value(), ok = votes[lock][0] === out; cards.forEach(b => b.disabled = true); cards[lock].classList.add('picked'); foot.replaceChildren(h('span.mute', null, "I'll read the votes."));
+  while (n < seq.length) { await sleep(seq.length - n < 3 ? 1100 : 550); read(); }
+  await sleep(500); const o = cards[votes.findIndex(v => v[0] === out)]; o.classList.add('out', 'doomed'); snd.snuff(); await sleep(500); ok ? snd.good() : snd.bad();
+  say(foot, ok, `${C[out].n}, the tribe has spoken.`);
+  return { got: ok ? val : 0, max: MAX };
+}
+
+async function puzzle() { // swap pieces until the photo is whole, then name its season
+  const list = DATA.puz.filter(p => opt.seasons.includes(p[1])), id = fresh('puzzle', list.map(p => p[0])), s = list.find(p => p[0] === id)[1];
+  const cols = 3 + big(), rows = big() > 1 ? 4 : 3, n = cols * rows, secs = [60, 75, 120][big()], at = [], foot = h('div.foot'), fuse = h('i'), start = btn('Start'), img = new Image();
+  const spots = Array.from({ length: n }, (_, i) => h('button.piece', { type: 'button', disabled: true, 'aria-label': `Piece ${i + 1}` })), tray = h('div.puzzle', { style: `--n:${cols}` }, spots);
+  show(h('section.panel', null, intro('Puzzle Finish', `Pick two pieces to swap them. A piece locks when it is in the right place. ${secs} seconds to finish the photo, then name its season for a bonus.`), h('div.fuse', null, fuse), tray, foot)); foot.append(start);
+  await new Promise(ok => { img.onload = img.onerror = ok; img.src = scene(id); }); tray.style.aspectRatio = `${img.width || 3} / ${img.height || 2}`;
+  const draw = i => { const b = spots[i], p = at[i]; b.style.backgroundImage = `url(${scene(id)})`; b.style.backgroundPosition = `${p % cols / (cols - 1) * 100}% ${Math.floor(p / cols) / (rows - 1) * 100}%`; b.style.backgroundSize = `${cols * 100}% ${rows * 100}%`; b.disabled = p === i; b.classList.toggle('set', p === i); };
+  await press(start); start.remove();
+  do at.splice(0, n, ...shuffle([...Array(n).keys()])); while (at.some((p, i) => p === i)); // nothing starts in place
+  spots.forEach((_, i) => draw(i));
+  const done = () => at.filter((p, i) => p === i).length, clock = fuse.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: secs * 1000, fill: 'forwards' }), began = performance.now();
+  await Promise.race([sleep(secs * 1000), new Promise(ok => { let held = null; spots.forEach((b, i) => b.onclick = () => {
+    if (held === null) { held = i; b.classList.add('held'); return snd.tap(); }
+    const j = held; held = null; spots[j].classList.remove('held'); if (i === j) return;
+    const was = done(); [at[i], at[j]] = [at[j], at[i]]; draw(i); draw(j); done() > was ? snd.good() : snd.tap(); if (done() === n) ok();
+  }); })]);
+  clock.pause(); const right = done(), left = Math.max(0, 1 - (performance.now() - began) / (secs * 1000)), whole = right === n; let got = whole ? 150 + 150 * left : 150 * right / n;
+  spots.forEach((b, i) => { at[i] = i; draw(i); b.onclick = null; b.classList.remove('held'); }); tray.classList.add('whole'); whole ? snd.win() : snd.bad();
+  const picks = shuffle(seasonOpts(s)).map(o => { const b = h('button.opt', { type: 'button' }, h('img', { src: o.img, alt: '', style: 'object-fit:contain;object-position:center' }), o.t); b.o = o; return b; }), opts = h('div.opts', null, picks);
+  say(foot, whole, whole ? 'Finished! Which season is it?' : 'Time! Which season is it?'); foot.before(opts);
+  const c = picks[await press(...picks)], ok = c.o.t === sName(s); picks.forEach(b => { b.disabled = true; if (b.o.t === sName(s)) b.classList.add('right'); else if (b === c) b.classList.add('wrong'); });
+  if (ok) { got += 100; snd.good(); } else snd.bad(); say(foot, ok, ok ? 'Correct!' : 'Not quite.'); foot.append(h('span.mute', null, whole ? `${sFull(s)}. Puzzle done with ${Math.round(left * secs)} seconds left.` : `${sFull(s)}. ${right} of ${n} pieces in place.`));
+  return { got, max: MAX };
+}
+
+async function smoke() {
+  let got = 0; const each = MAX / 2;
+  for (let r = 0; r < 2; r++) {
+    const people = CAST.filter(c => opt.seasons.includes(c.s) && fame(c) <= big() + 1), c = C[fresh('smoke', people.map(c => c.k))], foot = h('div.foot'), cv = h('canvas.shot', { width: 440, height: 440, style: 'width:15rem;image-rendering:pixelated' }), cx = cv.getContext('2d'), img = new Image();
+    const names = shuffle([c, ...others(c, 5)]).map(x => { const b = h('button.opt', { type: 'button' }, x.f); b.c = x; return b; }), worth = h('span.verdict.ok');
+    show(h('section.panel', null, intro('Through The Smoke', 'The picture clears slowly. The sooner you name the castaway, the more it is worth. One guess only.', `${sFull(c.s)}, face ${r + 1} of 2`), cv, h('div.opts', null, names), foot)); foot.append(worth);
+    await new Promise(ok => { img.onload = img.onerror = ok; img.src = face(c.k); });
+    const side = Math.min(img.width, img.height) || 1, draw = px => { cx.imageSmoothingEnabled = true; cx.drawImage(img, 0, 0, side, side, 0, 0, px, px); cx.imageSmoothingEnabled = false; if (px < 440) cx.drawImage(cv, 0, 0, px, px, 0, 0, 440, 440); };
+    const sizes = [5, 7, 9, 12, 15, 19, 24, 32, 45]; let st = 0, choice = null; const my = run; const val = () => Math.round(each * (1 - st / sizes.length * .85));
+    const upd = () => { draw(sizes[st]); worth.textContent = `Worth ${val()} now`; }; upd();
+    const t = setInterval(() => { if (my !== run) return clearInterval(t); if (st < sizes.length - 1) { st++; upd(); } }, 2200);
+    await new Promise(ok => names.forEach(b => b.onclick = () => { choice = b; ok(); })); clearInterval(t);
+    const ok = choice.c === c; draw(440); names.forEach(b => { b.disabled = true; if (b.c === c) b.classList.add('right'); else if (b === choice) b.classList.add('wrong'); });
+    if (ok) { got += val(); snd.good(); } else snd.bad(); say(foot, ok, ok ? `Got it! +${val()}` : `That was ${c.f}`); if (!r) await go('Next Face');
+  }
+  return { got, max: MAX };
+}
+
+async function whoAmI() {
+  const ok5 = c => opt.seasons.includes(c.s) && fame(c) <= big() + 1, people = CAST.filter(ok5), c = C[fresh('who', people.map(c => c.k))], s = c.s, crew = bySeason[s], clues = [];
+  // one clue of each kind, in random order, then two that give it away
+  const nights = DATA.councils.filter(x => x[0] === s), voted = nights.flatMap(x => x[5].filter(v => v[0] === c.k && v[1] !== c.k).map(v => [x[2], v[1]])), against = nights.flatMap(x => x[5].filter(v => v[1] === c.k)), stayed = nights.filter(x => x[4] !== c.k && x[5].some(v => v[1] === c.k));
+  const jv = DATA.jury.find(j => j[1] === c.k), said = DATA.quotes.filter(q => q[3] === c.k && q[5].length < 170), add = (...a) => a.length && clues.push(pick(a));
+  add(c.o > crew.length / 2 ? 'I made it to the second half of the game.' : 'My game ended in the first half.', c.j ? 'I had a seat on the jury.' : c.fin || c.w ? 'I sat at the Final Tribal Council.' : 'I never made the jury.');
+  add(...voted.map(([d, k]) => `On day ${d}, ${C[k].n} got my vote.`)); add(...said.map(q => `I once said: \u201c${q[5]}\u201d`));
+  if (against.length) add(`${C[pick(against)[0]].n} once wrote my name down.`, `Across the season, ${against.length} vote${against.length === 1 ? ' was' : 's were'} cast against me.`);
+  if (stayed.length) add(`I got votes on day ${pick(stayed)[2]}, but stayed in the game.`);
+  if (starters(s).some(t => t[0] === c.t)) add(`I started on the ${c.t} tribe.`, `${pick(crew.filter(x => x !== c && x.t === c.t)).n} and I started on the same tribe.`);
+  if (immune.has(c.k)) add('I won individual immunity.'); if (idols.has(c.k)) add('I found a hidden immunity idol.');
+  if (c.oc) add(`Back home, my job is: ${c.oc}.`); if (jv) add(`I voted for ${C[jv[2]].n} to win.`);
+  clues.splice(0, clues.length, ...sample(clues, 5), c.w ? 'I was the Sole Survivor.' : `I left the game on day ${c.d}.`, `My name starts with ${c.n[0]}.`);
+  const foot = h('div.foot'), list = h('ul.clues'), worth = h('span.verdict.ok'), more = btn('Another Clue', '.alt'); let n = 0, done = null;
+  const val = () => Math.round(MAX * (1 - (n - 1) / clues.length * .9)), clue = () => { list.append(h('li', null, clues[n++])); snd.tap(); worth.textContent = `Worth ${val()} now`; more.disabled = n >= clues.length; };
+  const names = shuffle([c, ...others(c, 7, unnamed(clues.join(' ')))]).map(x => { const b = cwCard(x); b.c = x; return b; });
+  show(h('section.panel', null, intro('Who Am I?', 'Name the castaway from as few clues as you can. A wrong guess costs you a clue.', sFull(s)), list, h('div.crew', null, names), foot)); foot.append(worth, more); clue(); more.onclick = clue;
+  await new Promise(end => names.forEach(b => b.onclick = () => { if (b.c === c) { done = true; return end(); } b.disabled = true; b.classList.add('out'); snd.bad(); if (n < clues.length) clue(); else { done = false; end(); } }));
+  names.forEach(b => { b.disabled = true; if (b.c === c) b.classList.add('good', 'picked'); }); if (done) snd.good();
+  say(foot, done, done ? `Yes, I'm ${c.f}!` : `I'm ${c.f}.`);
+  return { got: done ? val() : 0, max: MAX };
+}
+
+/* ---- head to head games: both sides play on the same board ---- */
+async function matchUp() {
+  const known = s => bySeason[s].filter(c => fame(c) <= big() + 1 && playedBy[c.pid].length === 1), able = opt.seasons.filter(s => known(s).length), bySea = able.length > 5, solo = G.players.length < 2, foot = h('div.foot'), status = h('span.verdict');
+  const picks = bySea ? sample(able, 6).map(s => pick(known(s))) : sample(bySeason[pick(opt.seasons)], 6);
+  const cards = shuffle(picks.flatMap((c, i) => [0, 1].map(side => { const el = h('button.card', { type: 'button', 'aria-label': 'Face-down card' }, side ? (bySea ? h('img.logo', { src: logo(c.s), alt: sName(c.s) }) : h('span', null, c.f)) : h('img', { src: face(c.k), alt: '' })); el.i = i; return el; })));
+  let left = 6, misses = 0; const cap = 11 - big(), pts = 70, tally = [0, 0];
+  show(h('section.panel', null, intro('Concentration', `Flip two cards to pair each castaway with their ${bySea ? 'season' : 'name'}. Find a pair and go again.${solo ? ` You can miss ${cap} times.` : ''}`), h('div.cards', null, cards), foot)); foot.append(status);
+  while (left && !(solo && misses >= cap)) {
+    drawBar(); status.textContent = solo ? `${cap - misses} misses left` : `${me().name}, flip two`; status.style.color = me().color;
+    const two = await new Promise(ok => { const up = []; cards.forEach(b => b.onclick = () => { if (b.classList.contains('up') || up.length > 1) return; b.classList.add('up'); snd.tap(); up.push(b); if (up.length === 2) ok(up); }); });
+    if (two[0].i === two[1].i) { left--; tally[G.turn]++; two.forEach(b => { b.classList.add('done'); b.style.setProperty('--c', me().color); }); snd.good(); }
+    else { await sleep(1250); two.forEach(b => b.classList.remove('up')); misses++; if (!solo) G.turn = 1 - G.turn; }
+  }
+  cards.forEach(b => b.onclick = null);
+  if (solo) { say(foot, !left, left ? 'Out of chances.' : 'Every pair found!'); return [{ got: tally[0] * pts, max: 6 * pts }]; }
+  say(foot, true, tally[0] === tally[1] ? 'All square!' : `${G.players[+(tally[1] > tally[0])].name} takes it ${Math.max(...tally)} to ${Math.min(...tally)}`);
+  return tally.map(t => ({ got: t * pts, max: 6 * pts }));
+}
+
+const RULES = [
+  ['Made The Jury', c => c.j], ['Voted Out Pre-Jury', c => !c.j && !c.fin && !c.w && /voted out/.test(c.r)], ['Won Individual Immunity', c => immune.has(c.k)], ['Found An Idol', c => idols.has(c.k)],
+  ['Reached Final Tribal', c => c.fin || c.w], ['First Five Out', c => c.o < 6], ['Made The Final Six', c => c.o > bySeason[c.s].length - 6], ['Name Starts With A\u00a0To\u00a0J', c => /^[A-J]/i.test(c.n) || /^[A-J]/i.test(c.f)], ['Name Starts With K\u00a0To\u00a0Z', c => /^[K-Z]/i.test(c.n) || /^[K-Z]/i.test(c.f)], ['Quit Or Was Evacuated', c => /quit|evac/i.test(c.r)],
+];
+async function gridGame() {
+  const solo = G.players.length < 2, rows = opt.seasons.length > 2 ? sample(opt.seasons, 3) : [...opt.seasons, ...sample(ALL.filter(s => !opt.seasons.includes(s)), 3 - opt.seasons.length)];
+  const cols = sample(RULES.filter(r => rows.every(s => bySeason[s].filter(r[1]).length > 1)), 3), used = new Set(), own = Array(9).fill(null), foot = h('div.foot'), status = h('span.verdict'), find = h('div.find'), side = h('div.side', null, status, find, foot), cells = own.map((_, i) => h('button.cell', { type: 'button', 'aria-label': `${sName(rows[Math.floor(i / 3)])}, ${cols[i % 3][0]}` }));
+  const names = new Map(), LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  // everyone goes in once, findable by any name they have played under
+  for (const c of CAST) if (opt.seasons.includes(c.s) || rows.includes(c.s)) { const e = names.get(c.pid); names.set(c.pid, { pid: c.pid, f: c.f, all: `${e ? e.all : ''} ${c.f} ${c.n}`.toLowerCase() }); }
+  const rank = (n, v) => n.f.toLowerCase().startsWith(v) * 2 + n.all.includes(' ' + v);
+  const search = v => [...names.values()].filter(n => n.all.includes(v) && !used.has(n.pid)).sort((a, b) => rank(b, v) - rank(a, v) || a.f.localeCompare(b.f));
+  let turns = solo ? 10 : 16, line = null;
+  show(h('section.panel', null, intro('Castaway Grid', solo ? 'Fill the grid: each name must fit both its season and its column. Ten guesses for nine squares.' : 'Claim a square with a castaway who fits both its season and its column. Three in a row wins. A wrong name passes the turn.'),
+    h('div.board', null, h('div.grid', null, h('div'), cols.map(c => h('div.head', null, c[0])), rows.flatMap((s, r) => [h('div.head', null, h('img', { src: logo(s), alt: sName(s) }), sName(s)), cells.slice(r * 3, r * 3 + 3)])), side)));
+  while (turns-- && own.includes(null) && !line) {
+    drawBar(); status.textContent = solo ? `${turns + 1} guesses left` : `${me().name}, pick a square`; status.style.color = me().color; find.replaceChildren();
+    const [cell, pid] = await new Promise(ok => cells.forEach((b, i) => b.onclick = () => {
+      if (own[i] != null) return; cells.forEach(x => x.classList.toggle('sel', x === b));
+      const ul = h('ul'), inp = h('input', { type: 'text', placeholder: 'Type a castaway\'s name', 'aria-label': 'Castaway name', autocomplete: 'off',
+        oninput() { const v = inp.value.trim().toLowerCase(); ul.replaceChildren(...(v.length < 2 ? [] : search(v)).map(n => h('li', null, h('button', { type: 'button', onclick: () => ok([i, n.pid]) }, n.f)))); },
+        onkeydown(e) { if (e.key === 'Enter') ul.querySelector('button')?.click(); } });
+      find.replaceChildren(h('div.for', null, h('b', null, sFull(rows[Math.floor(i / 3)])), h('span', null, cols[i % 3][0]), h('button.shut', { type: 'button', 'aria-label': 'Close', onclick() { find.replaceChildren(); cells.forEach(x => x.classList.remove('sel')); } }, '\u00d7')), inp, ul); inp.focus({ preventScroll: true });
+    }));
+    const c = bySeason[rows[Math.floor(cell / 3)]].find(x => x.pid === pid && cols[cell % 3][1](x)); cells[cell].classList.remove('sel'); find.replaceChildren();
+    if (c) { own[cell] = G.turn; used.add(pid); cells[cell].replaceChildren(h('img', { src: face(c.k), alt: '' }), h('span', null, c.n)); cells[cell].classList.add('own'); cells[cell].style.setProperty('--c', me().color); snd.good(); if (!solo) line = LINES.find(l => l.every(x => own[x] === G.turn)); }
+    else { snd.bad(); status.textContent = "Doesn't fit!"; cells[cell].classList.add('shake'); await sleep(900); cells[cell].classList.remove('shake'); }
+    if (!line && !solo) G.turn = 1 - G.turn;
+  }
+  cells.forEach(b => b.disabled = true); find.replaceChildren(); status.remove(); const cnt = [0, 1].map(p => own.filter(x => x === p).length);
+  if (solo) { say(foot, cnt[0] > 5, `${cnt[0]} of 9 squares filled`); return [{ got: cnt[0] / 9 * MAX, max: MAX }]; }
+  const w = line ? G.turn : cnt[0] === cnt[1] ? null : +(cnt[1] > cnt[0]);
+  say(foot, true, line ? `Three in a row for ${me().name}!` : w == null ? 'A drawn grid!' : `${G.players[w].name} holds the most squares`);
+  return cnt.map((n, p) => ({ got: n * 40 + (line && p === w ? 200 : p === w ? 80 : 0), max: MAX }));
+}
+
+const GAMES = [
+  { name: 'Snuff The Torch', text: 'Put castaways in the order they went home.', play: snuff },
+  { name: 'Drop Your Buffs', text: 'Race to sort castaways into their starting tribes.', play: sortTribes },
+  { name: 'Tribal Council', text: 'Work out who is going home as the votes are read.', play: council },
+  { name: 'Through The Smoke', text: 'Name a face before the picture clears.', play: smoke },
+  { name: 'Who Am I?', text: 'Guess the castaway from as few clues as you can.', play: whoAmI },
+  { name: 'Concentration', text: 'Match castaways to their seasons from memory.', play: matchUp, both: true },
+  { name: 'Castaway Grid', text: 'Three in a row with names that fit the square.', play: gridGame, both: true },
+  { name: 'Puzzle Finish', text: 'Rebuild a scrambled photo, then name its season.', play: puzzle },
+];
+
+/* ============================== the season ============================== */
+const roundTag = () => G.round > 0 && h('p.tag', { style: 'margin:0 0 .375rem' }, `Round ${G.round} of ${opt.rounds}`);
+async function turnCard(title, text) { // who's up, with a chance to play advantages
+  drawBar(); const p = me(), row = h('div.row.mid'), start = btn('Ready'); let dbl = false; row.append(start);
+  if (p.items.includes('extra')) row.append(btn('Play Extra Vote', '.alt', e => { useItem('extra'); dbl = true; snd.gong(); e.currentTarget.replaceWith(h('span.verdict.ok', null, 'Double points!')); }));
+  if (p.items.includes('steal')) row.append(btn('Play Steal A Vote', '.alt', e => { const f = foe(), n = Math.min(150, f.score); useItem('steal'); award(f, -n); award(p, n); snd.gong(); e.currentTarget.replaceWith(h('span.verdict.ok', null, `Stole ${n} from ${f.name}!`)); }));
+  show(h('section.panel.center', { style: `border-color:${p.color}` }, roundTag(), h('h2', { style: `color:${p.color}` }, p.name), h('h2', null, title), h('p.lead', null, text), row)); start.focus({ preventScroll: true }); await press(start); return dbl ? 2 : 1;
+}
+const settle = (p, r, mult = 1) => { award(p, r.got * mult); if (G.jeff) award(G.jeff, Math.max(0, r.max - r.got) * .9); };
+
+async function quizRound() {
+  const n = G.players.length, mult = [];
+  for (let i = 0; i < 3 * n; i++) {
+    G.turn = i % n; if (i < n) mult[G.turn] = await turnCard('Tree Mail', 'Three questions each. Harder ones are worth more.'); drawBar();
+    const r = await ask(n > 1 ? me().name : `Question ${Math.floor(i / n) + 1} of 3`); me().asked++; me().hits += r.ok;
+    settle(me(), { got: r.ok ? r.pts : 0, max: r.pts }, mult[G.turn]); await go();
+  }
+}
+async function gameRound(g) {
+  if (g.both) {
+    G.turn = G.lead = G.players.length > 1 ? 1 - G.lead : 0; await splash(g.name, g.text, 'Play');
+    const res = await g.play(); res.forEach((r, i) => settle(G.players[i], r)); return go();
+  }
+  for (G.turn = 0; G.turn < G.players.length; G.turn++) { const m = await turnCard(g.name, g.text), r = await g.play(); settle(me(), r, m); stage.querySelector('.foot').append(h('span.verdict.ok', null, `+${Math.round(r.got * m)}`)); await go(); }
+  G.turn = 0;
+}
+async function splash(title, text, label = 'Continue') { G.both = true; drawBar(); const b = btn(label); show(h('section.panel.center', null, roundTag(), h('h2', null, title), h('p.lead', null, text), b)); b.focus({ preventScroll: true }); await press(b); G.both = false; }
+
+const SPOTS = [['Hollow Tree', '<path fill="#8a5a2d" d="M7 2h10l-1 9 2 11H6l2-11z"/><ellipse cx="12" cy="12" rx="2.5" ry="4" fill="#1a0f07"/>'], ['Coconut Pile', '<g fill="#7b4f28"><circle cx="7" cy="16" r="5"/><circle cx="17" cy="16" r="5"/><circle cx="12" cy="8" r="5"/></g>'], ['Rock Wall', '<path fill="#8d8a83" d="M2 20 6 8l5-4 7 3 4 13z"/>'], ['Well', '<path fill="#5f7f8c" d="M4 10h16l-2 11H6z"/><path fill="#8a5a2d" d="m2 9 10-7 10 7z"/>'], ['Shelter Roof', '<path fill="#a98440" d="M1 14 12 3l11 11z"/><path fill="#6b4320" d="M5 14h2v8H5zm12 0h2v8h-2z"/>'], ['Tide Pool', '<ellipse cx="12" cy="14" rx="10" ry="6" fill="#3d9db0"/><ellipse cx="12" cy="13" rx="6" ry="3" fill="#9be0e4"/>'], ['Old Canoe', '<path fill="#9a5f2c" d="M1 10c6 4 16 4 22 0-1 6-5 9-11 9S2 16 1 10z"/>'], ['Banyan Roots', '<path fill="#6f8f45" d="M2 9a10 7 0 0 1 20 0z"/><path fill="#8a5a2d" d="M10 9h4l5 13h-3l-3-8-1 8h-1l-1-8-3 8H4z"/>'], ['Fire Pit', '<path fill="#ff9a2f" d="M12 2c1 5 5 6 5 11a5 5 0 0 1-10 0c0-4 4-6 5-11z"/><path fill="#6b4320" d="M3 18h18v3H3z"/>']];
+async function idolHunt() {
+  const hide = shuffle(['idol', 'kip', 'extra', 'steal', 'idol', null, null, null, null]), foot = h('div.foot'), status = h('span.verdict'), spots = SPOTS.map(([n, ic]) => h('button.spot', { type: 'button' }, svg(ic), n));
+  await splash('Idol Hunt', 'Something is hidden around camp. Everyone gets one place to search.', 'Search');
+  show(h('section.panel.center', null, h('h2', null, 'Idol Hunt'), h('div.hunt', null, spots), foot));
+  for (G.turn = 0; G.turn < G.players.length; G.turn++) {
+    drawBar(); status.textContent = `${me().name}, where will you look?`; status.style.color = me().color; foot.replaceChildren(status);
+    const i = await new Promise(ok => spots.forEach((b, i) => b.onclick = () => ok(i))), it = hide[i], b = spots[i]; b.disabled = true; b.classList.add('dug');
+    if (it) { me().items.push(it); b.replaceChildren(svg(ITEMS[it].ic), ITEMS[it].name); foot.replaceChildren(h('span.verdict.ok', null, ITEMS[it].name), h('span.mute', null, ITEMS[it].use)); snd.gong(); } else { b.replaceChildren(pick(['Just a crab', 'Only sand', 'An empty clue', 'A grumpy snake'])); say(foot, false, 'Nothing here.'); snd.snuff(); }
+    drawBar(); await go();
+  }
+  G.turn = 0;
+}
+
+async function finalTribal() {
+  G.round = 0; snd.mood('tribal'); await splash('Final Tribal Council', 'Two last questions each. Wager your points on what you know, then the jury votes.', 'Take Your Seat');
+  for (let i = 0; i < 2 * G.players.length; i++) {
+    G.turn = i % G.players.length; drawBar(); const p = me(), cap = Math.max(100, p.score), bets = [...new Set([50, 100, 200, 300, 500].filter(b => b <= cap))], bs = bets.map(b => btn(String(b), '.alt'));
+    show(h('section.panel.center', { style: `border-color:${p.color}` }, h('h2', { style: `color:${p.color}` }, p.name), h('p.lead', null, 'How much will you wager? Get it right to win it, get it wrong to lose it.'), h('div.row.mid', null, bs)));
+    const bet = bets[await press(...bs)], r = await ask(`Wager ${bet}`); p.asked++; p.hits += r.ok; award(p, r.ok ? bet : -bet); if (G.jeff && !r.ok) award(G.jeff, bet); await go();
+  }
+  const [a, b] = G.jeff ? [G.players[0], G.jeff] : G.players; let w = a.score >= b.score ? a : b;
+  if (a.score === b.score && !G.jeff) w = await fireMaking();
+  const l = w === a ? b : a, share = w.score / Math.max(1, w.score + l.score), wv = Math.min(7, Math.max(4, Math.round(share * 7))), lv = 7 - wv;
+  // alternate the count so it stays tense until the winning vote
+  const seq = []; let x = wv - 1, y = lv; while (x || y) { if (y) { seq.push(l); y--; } if (x) { seq.push(w); x--; } } seq.push(w);
+  await splash('The Votes Are In', "I'll read the votes. This time, you want to see your name.", 'Read The Votes');
+  const urn = h('div.urn'), foot = h('div.foot'); G.both = true; drawBar(); show(h('section.panel.center', null, h('h2', null, 'Votes For The Win'), urn, foot));
+  for (const [i, p] of seq.entries()) { await sleep(i > 3 ? 1900 : 1300); urn.append(h('div.vote', null, p.name)); snd.vote(); }
+  await sleep(900); return crown(w, l, `${wv}-${lv}`);
+}
+async function fireMaking() {
+  G.both = true; drawBar(); const need = 45, fill = G.players.map(() => h('i')), btns = G.players.map((p, i) => h('button', { type: 'button', style: `--c:${p.color}`, disabled: true }, fill[i], h('span', null, p.name, h('br'), `Tap, or press\u00a0${'AL'[i]}`))), foot = h('div.foot'), start = btn('Light It');
+  show(h('section.panel.center', null, h('h2', null, 'Deadlock! Make Fire'), h('p.lead', null, 'It is a tie. Tap as fast as you can. First to burn through the rope wins.'), h('div.mash', null, btns), foot)); foot.append(start); await press(start); start.remove();
+  for (const n of ['3', '2', '1']) { foot.replaceChildren(h('span.verdict', null, n)); snd.tap(); await sleep(800); } foot.replaceChildren(h('span.verdict.ok', null, 'Go!')); snd.gong();
+  let onKey; const w = await new Promise(ok => { const n = [0, 0], hit = i => { if (n[i] >= need) return; n[i]++; fill[i].style.height = n[i] / need * 100 + '%'; if (n[i] >= need) ok(i); }; btns.forEach((b, i) => { b.disabled = false; b.onpointerdown = () => hit(i); }); const my = run; onKey = e => { if (my !== run) return document.removeEventListener('keydown', onKey); const i = 'al'.indexOf(e.key.toLowerCase()); if (i >= 0 && !e.repeat) hit(i); }; document.addEventListener('keydown', onKey); });
+  document.removeEventListener('keydown', onKey); snd.win(); foot.replaceChildren(h('span.verdict.ok', null, `${G.players[w].name} makes fire!`)); await go(); return G.players[w];
+}
+function crown(w, l, votes) {
+  snd.win(); const all = records(), side = all[G.mode]; for (const p of [w, l]) { const o = side[p.name] ??= { wins: 0, best: 0 }; o.wins += p === w; o.best = Math.max(o.best || 0, p.score); } store.set('records', all);
+  const again = btn('Play Again', '', () => begin(G.mode)), back = btn('Main Menu', '.alt', home), beat = G.jeff && w === G.jeff;
+  show(h('section.panel.center', { style: `border-color:${w.color}` }, h('p.lead', { style: 'margin:0' }, beat ? 'Jeff wins this one. By a vote of' : 'By a vote of'), h('h2', null, votes), h('p.lead', { style: 'margin:0' }, beat ? 'the tribe has spoken' : 'the Sole Survivor is'), !beat && h('h1', { style: 'margin:.375rem 0 1.125rem' }, w.name),
+    h('div', { style: 'margin:1.125rem 0' }, G.players.map(p => h('p', { style: 'margin:.25rem 0' }, h('b', { style: `color:${p.color}` }, p.name), ` finished with ${p.score.toLocaleString('en')} points and got ${p.hits} of ${p.asked} questions right.`))), h('div.row.mid', null, again, back)));
+  return never;
+}
+
+const newPlayer = (name, color) => ({ name, color, score: 0, items: [], hits: 0, asked: 0 });
+async function begin(mode) {
+  run++; const nm = opt.names.map((n, i) => n.trim() || `Player ${i + 1}`); if (nm[0] === nm[1]) nm[1] += ' II';
+  buildPool(); lastTypes = [];
+  G = { mode, turn: 0, lead: 1, players: mode === 'versus' ? [newPlayer(nm[0], 'var(--p1)'), newPlayer(nm[1], 'var(--p2)')] : [newPlayer(opt.names.some(n => n.trim()) ? opt.names.map(n => n.trim()).filter(Boolean).join(' & ') : 'Your Tribe', 'var(--p1)')], jeff: mode === 'team' ? { name: 'Jeff', color: '#4d8fe0', score: 0 } : null };
+  let bag = [];
+  await splash('Come On In, Guys!', mode === 'team' ? 'Every point you miss goes to Jeff. Beat him before the final vote.' : 'Outwit, outplay and outquiz each other. Only one of you can win.', 'Survivors Ready');
+  for (let r = 0; r < opt.rounds; r++) {
+    G.round = r + 1;
+    if (r % 2) { if (!bag.length) { const last = store.get('lastGames', []); bag = shuffle(GAMES).sort((a, b) => last.includes(a.name) - last.includes(b.name)); } const g = bag.shift(); store.set('lastGames', [g.name, ...store.get('lastGames', [])].slice(0, 5)); snd.mood(g.play === council ? 'tribal' : 'challenge'); await gameRound(g); if (r < opt.rounds - 1 && (r % 4 === 1 || opt.rounds === 6)) { snd.mood('camp'); await idolHunt(); } }
+    else { snd.mood('camp'); await quizRound(); }
+  }
+  await finalTribal();
+}
+async function practice(g) {
+  run++; buildPool(); const p = newPlayer(opt.names[0].trim() || 'Practice', 'var(--p1)'); G = { mode: 'practice', turn: 0, lead: 0, players: [p] };
+  for (;;) { drawBar(); snd.mood(g?.play === council ? 'tribal' : g ? 'challenge' : 'camp'); if (g) { const r = [await g.play()].flat()[0]; award(p, r.got); } else { const r = await ask('Practice'); p.asked++; award(p, r.ok ? r.pts : 0); } await go(g ? 'Play Again' : 'Next Question'); }
+}
+
+/* ============================== menus ============================== */
+// { versus, team }: name -> { wins, best }. Wins saved before the leaderboard existed are sorted into the two modes, with no best score.
+function records() {
+  const all = store.get('records', null); if (all) return all;
+  const old = { versus: {}, team: {} }; for (const [n, wins] of Object.entries(store.get('wins', {}))) old[n.includes(' & ') ? 'team' : 'versus'][n] = { wins, best: null };
+  return old;
+}
+function leaders() {
+  const all = records(), side = (title, who, rows) => h('div', null, h('h3', null, title), rows.length ? h('table', null,
+    h('thead', null, h('tr', null, h('th', null, who), h('th', null, 'Wins'), h('th', null, 'Best Score'))),
+    h('tbody', null, rows.map(([n, o], i) => h('tr', i || !o.wins ? null : { class: 'top' }, h('td', null, n), h('td', null, String(o.wins)), h('td', null, o.best === null ? '\u2013' : o.best.toLocaleString('en')))))) : h('p.mute', { style: 'margin:0' }, 'No seasons finished yet.'));
+  const top = o => Object.entries(o).sort(([, a], [, b]) => b.wins - a.wins || b.best - a.best).slice(0, 5), v = top(all.versus), m = top(all.team);
+  return v.length + m.length > 0 && h('section.panel.leaders', null, h('h2', null, 'Leaderboard'), h('div', null, side('Head To Head', 'Castaway', v), side('Beat Jeff', 'Tribe', m)));
+}
+function home() {
+  run++; G = null; drawBar(); snd.mood('camp'); const mode = (name, text, fn) => h('button.mode', { type: 'button', onclick: fn }, h('b', null, name), text);
+  show(h('div.hero', null, h('h1', null, 'Outwit, Outplay, Outquiz'), h('p.lead', null, `A Survivor quiz for two, covering ${ALL.length} seasons`),
+    h('div.modes', null, mode('Head To Head', 'Play a full season against each other, from Tree Mail to the final vote.', () => setup('versus')), mode('Beat Jeff', 'Team up on one side. Jeff scores every point you miss.', () => setup('team')), mode('Practice', 'Jump straight into any game or an endless run of questions.', () => setup('practice'))),
+    leaders()));
+}
+const seg = (key, choices) => { const el = h('div.seg'); const draw = () => el.replaceChildren(...choices.map(([v, l]) => h('button', { type: 'button', 'aria-pressed': String(opt[key] === v), onclick() { opt[key] = v; saveOpt(); draw(); } }, l))); draw(); return el; };
+function setup(mode) {
+  const count = h('p.mute', { style: 'margin:.5rem 0 0' }), grid = h('div.seasons'), start = btn(mode === 'practice' ? 'All Questions' : 'Start The Season', '', () => mode === 'practice' ? practice() : begin(mode));
+  const refresh = () => { const none = !opt.seasons.length; start.disabled = none; stage.querySelectorAll('.games button').forEach(b => b.disabled = none); if (none) { count.textContent = 'Pick at least one season.'; return; } saveOpt(); buildPool(); const left = pool.filter(p => !seen.has(p.id)).length; count.replaceChildren(`${left.toLocaleString('en')} of ${pool.length.toLocaleString('en')} questions you haven't seen yet. `, left === pool.length ? '' : h('button', { type: 'button', style: 'background:none;border:0;padding:0;text-decoration:underline;color:var(--gold)', onclick() { seen.clear(); store.set('seen', []); refresh(); } }, 'Reset')); };
+  const drawS = () => { grid.replaceChildren(...ALL.map(s => h('button.season', { type: 'button', 'aria-pressed': String(opt.seasons.includes(s)), onclick() { opt.seasons = opt.seasons.includes(s) ? opt.seasons.filter(x => x !== s) : [...opt.seasons, s].sort((a, b) => a - b); drawS(); } }, h('img', { src: logo(s), alt: '', loading: 'lazy' }), /^Season/.test(SE[s].n) ? sName(s) : `${s}. ${SE[s].n}`))); refresh(); };
+  const nameBox = i => h('label', { style: `--c:var(--p${i + 1})` }, `Player ${i + 1}`, h('input', { type: 'text', maxlength: 16, value: opt.names[i], placeholder: 'Name', oninput(e) { opt.names[i] = e.target.value; saveOpt(); } }));
+  const rules = [h('h3', null, 'Difficulty'), h('div.row', null, seg('diff', [['casual', 'Casual'], ['mixed', 'Mixed'], ['superfan', 'Superfan']]), seg('timer', [[false, 'No Timer'], [true, '25 Seconds']]))];
+  show(h('section.panel.menu', { style: 'margin-top:3rem' }, h('h2', null, { versus: 'Head To Head', team: 'Beat Jeff', practice: 'Practice' }[mode]),
+    mode === 'practice' ? rules : h('div.setup', null, h('div', null, h('h3', null, 'Castaways'), h('div.names', null, nameBox(0), nameBox(1))), h('div', null, h('h3', null, 'Season Length'), seg('rounds', [[4, 'Short'], [6, 'Standard'], [10, 'Epic']]), rules)),
+    h('div.row', { style: 'justify-content:space-between;margin-top:1rem' }, h('h3', { style: 'margin:0' }, 'Seasons'), h('div.row', null, btn('All', '.alt.small', () => { opt.seasons = [...ALL]; drawS(); }), btn('None', '.alt.small', () => { opt.seasons = []; drawS(); }))), h('div', { style: 'height:.5rem' }), grid, count,
+    mode === 'practice' && h('div', null, h('h3', null, 'Pick A Game'), h('div.games', null, GAMES.map(g => h('button.mode', { type: 'button', onclick: () => practice(g) }, h('b', null, g.name), g.text)))),
+    h('div.foot', null, start, btn('Back', '.alt', home)))); drawS();
+}
+home();
+</script>
+</body>
+</html>
