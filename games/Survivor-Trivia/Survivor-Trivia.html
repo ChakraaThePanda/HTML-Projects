@@ -730,21 +730,22 @@ async function turnCard(title, text) { // who's up, with a chance to play advant
 }
 const settle = (p, r, mult = 1) => { award(p, r.got * mult); if (G.jeff) award(G.jeff, Math.max(0, r.max - r.got) * .9); };
 
+const turnOrder = () => shuffle([...G.players.keys()]); // drawn fresh every round, so nobody always goes first
+
 async function quizRound() {
-  const n = G.players.length, mult = [];
+  const n = G.players.length, order = turnOrder(), mult = [];
   for (let i = 0; i < 3 * n; i++) {
-    G.turn = i % n; if (i < n) mult[G.turn] = await turnCard('Tree Mail', 'Three questions each. Harder ones are worth more.'); drawBar();
+    G.turn = order[i % n]; if (i < n) mult[G.turn] = await turnCard('Tree Mail', 'Three questions each. Harder ones are worth more.'); drawBar();
     const r = await ask(n > 1 ? me().name : `Question ${Math.floor(i / n) + 1} of 3`); me().asked++; me().hits += r.ok;
     settle(me(), { got: r.ok ? r.pts : 0, max: r.pts }, mult[G.turn]); await go();
   }
 }
 async function gameRound(g) {
   if (g.both) {
-    G.turn = G.lead = G.players.length > 1 ? 1 - G.lead : 0; await splash(g.name, g.text, 'Play');
+    G.turn = rnd(G.players.length); await splash(g.name, g.text, 'Play');
     const res = await g.play(); res.forEach((r, i) => settle(G.players[i], r)); return go();
   }
-  for (G.turn = 0; G.turn < G.players.length; G.turn++) { const m = await turnCard(g.name, g.text), r = await g.play(); settle(me(), r, m); stage.querySelector('.foot').append(h('span.verdict.ok', null, `+${Math.round(r.got * m)}`)); await go(); }
-  G.turn = 0;
+  for (G.turn of turnOrder()) { const m = await turnCard(g.name, g.text), r = await g.play(); settle(me(), r, m); stage.querySelector('.foot').append(h('span.verdict.ok', null, `+${Math.round(r.got * m)}`)); await go(); }
 }
 async function splash(title, text, label = 'Continue') { G.both = true; drawBar(); const b = btn(label); show(h('section.panel.center', null, roundTag(), h('h2', null, title), h('p.lead', null, text), b)); b.focus({ preventScroll: true }); await press(b); G.both = false; }
 
@@ -753,19 +754,19 @@ async function idolHunt() {
   const hide = shuffle(['idol', 'kip', 'extra', 'steal', 'idol', null, null, null, null]), foot = h('div.foot'), status = h('span.verdict'), spots = SPOTS.map(([n, ic]) => h('button.spot', { type: 'button' }, svg(ic), n));
   await splash('Idol Hunt', 'Something is hidden around camp. Everyone gets one place to search.', 'Search');
   show(h('section.panel.center', null, h('h2', null, 'Idol Hunt'), h('div.hunt', null, spots), foot));
-  for (G.turn = 0; G.turn < G.players.length; G.turn++) {
+  for (G.turn of turnOrder()) {
     drawBar(); status.textContent = `${me().name}, where will you look?`; status.style.color = me().color; foot.replaceChildren(status);
     const i = await new Promise(ok => spots.forEach((b, i) => b.onclick = () => ok(i))), it = hide[i], b = spots[i]; b.disabled = true; b.classList.add('dug');
     if (it) { me().items.push(it); b.replaceChildren(svg(ITEMS[it].ic), ITEMS[it].name); foot.replaceChildren(h('span.verdict.ok', null, ITEMS[it].name), h('span.mute', null, ITEMS[it].use)); snd.gong(); } else { b.replaceChildren(pick(['Just a crab', 'Only sand', 'An empty clue', 'A grumpy snake'])); say(foot, false, 'Nothing here.'); snd.snuff(); }
     drawBar(); await go();
   }
-  G.turn = 0;
 }
 
 async function finalTribal() {
   G.round = 0; snd.mood('tribal'); await splash('Final Tribal Council', 'Two last questions each. Wager your points on what you know, then the jury votes.', 'Take Your Seat');
+  const order = turnOrder();
   for (let i = 0; i < 2 * G.players.length; i++) {
-    G.turn = i % G.players.length; drawBar(); const p = me(), cap = Math.max(100, p.score), bets = [...new Set([50, 100, 200, 300, 500].filter(b => b <= cap))], bs = bets.map(b => btn(String(b), '.alt'));
+    G.turn = order[i % order.length]; drawBar(); const p = me(), cap = Math.max(100, p.score), bets = [...new Set([50, 100, 200, 300, 500].filter(b => b <= cap))], bs = bets.map(b => btn(String(b), '.alt'));
     show(h('section.panel.center', { style: `border-color:${p.color}` }, h('h2', { style: `color:${p.color}` }, p.name), h('p.lead', null, 'How much will you wager? Get it right to win it, get it wrong to lose it.'), h('div.row.mid', null, bs)));
     const bet = bets[await press(...bs)], r = await ask(`Wager ${bet}`); p.asked++; p.hits += r.ok; award(p, r.ok ? bet : -bet); if (G.jeff && !r.ok) award(G.jeff, bet); await go();
   }
@@ -798,7 +799,7 @@ const newPlayer = (name, color) => ({ name, color, score: 0, items: [], hits: 0,
 async function begin(mode) {
   run++; const nm = opt.names.map((n, i) => n.trim() || `Player ${i + 1}`); if (nm[0] === nm[1]) nm[1] += ' II';
   buildPool(); lastTypes = [];
-  G = { mode, turn: 0, lead: 1, players: mode === 'versus' ? [newPlayer(nm[0], 'var(--p1)'), newPlayer(nm[1], 'var(--p2)')] : [newPlayer(opt.names.some(n => n.trim()) ? opt.names.map(n => n.trim()).filter(Boolean).join(' & ') : 'Your Tribe', 'var(--p1)')], jeff: mode === 'team' ? { name: 'Jeff', color: '#4d8fe0', score: 0 } : null };
+  G = { mode, turn: 0, players: mode === 'versus' ? [newPlayer(nm[0], 'var(--p1)'), newPlayer(nm[1], 'var(--p2)')] : [newPlayer(opt.names.some(n => n.trim()) ? opt.names.map(n => n.trim()).filter(Boolean).join(' & ') : 'Your Tribe', 'var(--p1)')], jeff: mode === 'team' ? { name: 'Jeff', color: '#4d8fe0', score: 0 } : null };
   let bag = [];
   await splash('Come On In, Guys!', mode === 'team' ? 'Every point you miss goes to Jeff. Beat him before the final vote.' : 'Outwit, outplay and outquiz each other. Only one of you can win.', 'Survivors Ready');
   for (let r = 0; r < opt.rounds; r++) {
@@ -809,7 +810,7 @@ async function begin(mode) {
   await finalTribal();
 }
 async function practice(g) {
-  run++; buildPool(); const p = newPlayer(opt.names[0].trim() || 'Practice', 'var(--p1)'); G = { mode: 'practice', turn: 0, lead: 0, players: [p] };
+  run++; buildPool(); const p = newPlayer(opt.names[0].trim() || 'Practice', 'var(--p1)'); G = { mode: 'practice', turn: 0, players: [p] };
   for (;;) { drawBar(); snd.mood(g?.play === council ? 'tribal' : g ? 'challenge' : 'camp'); if (g) { const r = [await g.play()].flat()[0]; award(p, r.got); } else { const r = await ask('Practice'); p.asked++; award(p, r.ok ? r.pts : 0); } await go(g ? 'Play Again' : 'Next Question'); }
 }
 
