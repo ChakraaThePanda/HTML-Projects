@@ -12,6 +12,7 @@ Survivor quiz and minigames for two players on one screen, covering only the sea
 - Season 8: All-Stars
 - Season 9: Vanuatu
 - Season 10: Palau
+- Season 11: Guatemala
 - Season 20: Heroes vs. Villains
 - Season 36: Ghost Island
 - Season 37: David vs. Goliath
